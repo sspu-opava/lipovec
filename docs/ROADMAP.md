@@ -17,12 +17,14 @@
 - [x] Nesouměrný testovací GLB ověřuje načtení, lokální pivot, obal a směry východ/jih.
 - [x] Po zrušení požadavku se načtený model zahodí; po opuštění stránky se zastaví renderer, ovladače kamery a pozorovatel rozměru.
 - [x] `npm run validate:baseline`, `npm run test` (10/10), `npm run typecheck` a produkční build prošly; HTTP smoke test produkčního preview vrátil 200 pro Asset Lab a potřebná data.
-- [ ] Vizuální WebGL kontrola Asset Labu a FPS na konkrétním GPU. Automatický browser host nebyl dostupný a dostupné Chrome okno bylo minimalizované.
+- [ ] Vizuální WebGL kontrola Asset Labu a FPS na konkrétním GPU. Nástroj Computer Use nedokázal ověřit URL v Chrome.
 - [x] Zapsána dokumentace a vytvořen commit `feat: add architectural asset lab`.
+- [x] Revize P1 doplnila exteriérovou studii V-B14 podle dodané foto reference, editovatelný zdroj, čtyři exporty, výchozí LOD 1 a čtyři pohledy.
+- [x] Po revizi prošlo 13 testů, typecheck, produkční build i kontrola HTTP. Obě fasády byly zkontrolovány renderem exportovaného LOD 0 v Blenderu.
 
 ## Etapa P2 – Architektonický model
-- Schválené pohledy a detailní model V-B14 (čtyři jednotky v rodinné terase).
-- LOD0 + PBR materiály, poté ručně a automatizovaně optimalizované LOD1–3.
+- Schválení exteriérové studie V-B14 z revize P1 a dopracování podrobné architektury čtyř jednotek.
+- Dopracování PBR materiálů a odpovídající revize čtyř pilotních LOD.
 - Export GLB, měření, zlepšení detailů a komprese. Interiéry až po schválení exteriéru.
 - Commit: feat: integrate V-B14 architectural asset.
 
@@ -42,4 +44,4 @@
 ## Definition of done pilotu
 Zkontrolovat měřítko, polohu, orientaci, off-line/nedostupný asset, všechny LOD přepínače,
 typecheck, produkční build, skutečnou prohlídku ve WebGL a měření na nejméně jednom běžném PC.
-P1 ověřil testovací GLB automatizovaně a produkční HTTP endpointy; kvůli nedostupnému browser hostu není doložen výsledek nového Asset Lab ve WebGL ani měření na zařízení. Tyto dvě kontroly zůstávají otevřené. V README jsou omezení zaznamenána.
+Revize P1 ověřila lokální obal a umístění všech čtyř exportů. Kontrola ovládacích prvků prohlížeče v reálném WebGL a měření na zařízení zůstávají otevřené. V README jsou zaznamenány výsledky renderu i příčina přerušení kontroly Chrome.

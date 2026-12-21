@@ -27,6 +27,13 @@ coverage/
 !/runtime-assets/README.md
 !/runtime-assets/terrain/
 !/runtime-assets/terrain/v-b14-reference-grid.json
+!/runtime-assets/buildings/
+/runtime-assets/buildings/*
+!/runtime-assets/buildings/vrbovec/
+/runtime-assets/buildings/vrbovec/*
+!/runtime-assets/buildings/vrbovec/V-B14/
+/runtime-assets/buildings/vrbovec/V-B14/*
+!/runtime-assets/buildings/vrbovec/V-B14/V-B14-lod[0-3].glb
 /app/public/world/*
 !/app/public/world/README.md
 __pycache__/

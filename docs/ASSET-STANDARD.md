@@ -49,9 +49,10 @@ Diagnostická aplikace vytváří pouze jednoduchou hmotovou náhradu z rozměr�
 Náhrada slouží ke kontrole transformu a obalu, není návrhovým schválením ani fotorealistickým modelem.
 Sektorový JSON i GLB se načítají přes rozhraní připravená na `AbortSignal`; P0 zatím nezavádí LOD cache ani vlastnictví sdílených materiálů mezi sektory.
 
-## Stav P1
-- Asset Lab nabízí volbu LOD0–LOD3, ale současný `asset.json` obsahuje pro každý LOD hodnotu `null`; skutečný export se nepředstírá.
+## Revize P1
+- Revize `0.2-study` má čtyři samostatné GLB v `runtime-assets/buildings/vrbovec/V-B14/`. LOD 0 obsahuje jemné plechové spoje, rámy a balkonové lamely. LOD 1 snižuje jejich hustotu, LOD 2 geometrické spoje nahrazuje celistvou střešní plochou a LOD 3 používá přehledovou siluetu s jednoduššími výplněmi a dřevem bez textury.
+- Verze zdroje, provenance, přiznané návrhové předpoklady a informace k licenci jsou v briefu V-B14. `build_model.py` vytváří Blender soubor s kolekcemi LOD0 až LOD3 a zabalenou texturou. GLB používají PBR materiály, vloženou JPEG texturu dřeva a lokální souřadnice v metrech.
 - Testovací `app/tests/assets/asymmetric-reference.glb` generuje `npm run prepare:test-asset`. Má lokální počátek uprostřed půdorysu na základně, obal 22 × 16 × 7,8 m, oranžovou značku jihu na +Z a modrou značku východu na +X. Je to výhradně kontrolní geometrie, ne architektonický model.
 - Loader zachovává pivot, rotaci a světovou polohu v `placement.json`; před výměnou placeholderu ověřuje rozměry každé GLB osy s tolerancí 0,02 m. Chybějící export nebo chyba načítání ponechá placeholder.
 - Test fixture se načítá v testu přes skutečný Three.js `GLTFLoader`, který je v běžném klientovi odložen až do požadavku na GLB.
-- Vizuální kontrola Asset Labu v reálném WebGL prohlížeči a FPS na konkrétním zařízení zatím nejsou zaznamenané. Před výrobou skutečných LOD je ověřit v P2.
+- Kontrolní render LOD 0 z jižní a severní strany byl vytvořen z hotového exportu. Vizuální WebGL kontrola a FPS na konkrétním zařízení zůstávají otevřené.

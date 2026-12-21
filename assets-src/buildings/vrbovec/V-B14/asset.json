@@ -1,15 +1,15 @@
 {
   "id": "V-B14",
-  "revision": "0.1-planned",
-  "state": "planned",
+  "revision": "0.2-study",
+  "state": "study",
   "type": "architecture",
-  "license": null,
-  "source": null,
+  "license": "Autorská studie projektu Lipovec. Licence pro další šíření zatím neurčena.",
+  "source": "build_model.py",
   "lods": {
-    "0": null,
-    "1": null,
-    "2": null,
-    "3": null
+    "0": "V-B14-lod0.glb",
+    "1": "V-B14-lod1.glb",
+    "2": "V-B14-lod2.glb",
+    "3": "V-B14-lod3.glb"
   },
   "interior": null
 }

@@ -1,33 +1,20 @@
 import './asset-lab.css';
-import {
-  AmbientLight,
-  AxesHelper,
-  Box3,
-  Color,
-  DirectionalLight,
-  GridHelper,
-  Group,
-  HemisphereLight,
-  Mesh,
-  MeshStandardMaterial,
-  PerspectiveCamera,
-  PlaneGeometry,
-  Scene,
-  Vector3,
-} from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import type { Group } from 'three';
 import type { BuildingAssetManifest, LodLevel } from '../../assets/assetManifest.ts';
 import { resolveLodUrl } from '../../assets/assetManifest.ts';
 import { createVb14Massing } from '../../assets/createVb14Massing.ts';
-import { loadGlb, placeGlbScene } from '../../assets/loadGlb.ts';
-import { createRenderer } from '../../core/createRenderer.ts';
+import { loadGlb, placeGlbScene, validateGlbEnvelope } from '../../assets/loadGlb.ts';
 import { disposeOwnedObject } from '../../debug/disposeOwnedObject.ts';
-import { fetchJson } from '../../streaming/fetchJson.ts';
 import type { BuildingPlacement } from '../../geo/placement.ts';
-import asymmetricTestGlbUrl from '../../../tests/assets/asymmetric-reference.glb?url';
+import { fetchJson } from '../../streaming/fetchJson.ts';
+import { createStudio, type StudioView } from './createStudio.ts';
+import orientationTestUrl from '../../../tests/assets/asymmetric-reference.glb?url';
 
-const placementUrl = '/world/assets/vrbovec/V-B14/placement.json';
-const manifestUrl = '/world/assets/vrbovec/V-B14/asset.json';
+const assetDirectory = '/world/assets/vrbovec/V-B14';
+const levels = [0, 1, 2, 3] as const;
+const defaultLod: LodLevel = 1;
+const lodDescriptions = ['Detail fasády', 'Výchozí prohlídka', 'Střední vzdálenost', 'Silueta'];
+const number = new Intl.NumberFormat('cs-CZ', { maximumFractionDigits: 2 });
 
 function element<T extends HTMLElement>(parent: ParentNode, selector: string): T {
   const found = parent.querySelector<T>(selector);
@@ -35,291 +22,217 @@ function element<T extends HTMLElement>(parent: ParentNode, selector: string): T
   return found;
 }
 
-function format(value: number, digits = 2): string {
-  return value.toFixed(digits);
-}
-
 export async function mountAssetLab(shell: HTMLElement): Promise<void> {
-  document.title = 'Kronika krajiny · Asset Lab V-B14';
+  document.title = 'V-B14 · Rodinná terasa D';
   shell.className = 'lab-shell';
   shell.innerHTML = `
     <header class="lab-topbar">
-      <a class="lab-brand" href="/" aria-label="Zpět na P0 souřadnicovou scénu">
-        <span class="lab-brand-mark" aria-hidden="true">K</span>
-        <span>Kronika krajiny</span>
-      </a>
-      <span class="lab-stage">P1 / ASSET LAB</span>
-      <a class="lab-back" href="/">P0 souřadnicová scéna <span aria-hidden="true">↗</span></a>
+      <a class="lab-brand" href="/"><span aria-hidden="true">K</span> Kronika krajiny</a>
+      <a class="lab-back" href="/">Terén a souřadnice <span aria-hidden="true">↗</span></a>
     </header>
-    <div class="lab-workspace">
+    <main class="lab-workspace">
+      <section class="lab-viewport" aria-label="Prohlídka architektonické studie">
+        <div id="lab-canvas"></div>
+        <div class="lab-viewport-title" id="viewport-model">V-B14</div>
+        <div class="lab-status" id="lab-status" role="status">Načítám architektonickou studii…</div>
+      </section>
       <aside class="lab-panel" aria-labelledby="lab-title">
         <div class="lab-heading">
-          <p class="lab-eyebrow">Vrbovec · pilotní objekt</p>
-          <h1 id="lab-title">Asset Lab</h1>
-          <p>V-B14 · Rodinná terasa D</p>
+          <p class="lab-eyebrow">Vrbovec / V-B14</p>
+          <h1 id="lab-title">Rodinná terasa D</h1>
+          <p>Čtyři byty pod jednou střechou</p>
         </div>
-        <div class="lab-divider"></div>
-
+        <section class="lab-section" aria-labelledby="views-heading">
+          <h2 id="views-heading">Pohledy</h2>
+          <div class="lab-views" role="group" aria-labelledby="views-heading">
+            <button type="button" class="lab-button" data-view="terrace">Jižní terasy</button>
+            <button type="button" class="lab-button" data-view="entrance">Severní vstupy</button>
+            <button type="button" class="lab-button" data-view="gable">Západní štít</button>
+            <button type="button" class="lab-button" data-view="roof">Nadhled</button>
+          </div>
+          <p class="lab-help">Tažením otáčíte model, kolečkem měníte přiblížení.</p>
+        </section>
         <section class="lab-section" aria-labelledby="lod-heading">
           <h2 id="lod-heading">Úroveň detailu</h2>
-          <p class="lab-help">Načte se pouze zvolený LOD. Chybějící export ponechá hmotový placeholder.</p>
-          <div class="lod-buttons" role="group" aria-label="Výběr LOD">
-            <button type="button" class="lod-button" data-lod="0" aria-pressed="false">LOD 0</button>
-            <button type="button" class="lod-button" data-lod="1" aria-pressed="false">LOD 1</button>
-            <button type="button" class="lod-button" data-lod="2" aria-pressed="false">LOD 2</button>
-            <button type="button" class="lod-button" data-lod="3" aria-pressed="false">LOD 3</button>
+          <div class="lod-buttons" role="group" aria-labelledby="lod-heading">
+            ${levels.map((level) => `<button type="button" class="lab-button" data-lod="${level}" title="${lodDescriptions[level]}" aria-pressed="false" disabled>LOD ${level}</button>`).join('')}
           </div>
-          <div class="lab-state" id="asset-state">Kontroluji asset manifest…</div>
+          <p class="lab-help" id="asset-state"></p>
         </section>
-
-        <section class="lab-section" aria-labelledby="test-heading">
-          <h2 id="test-heading">Kontrola orientace</h2>
-          <p class="lab-help">Nesouměrný testovací GLB označuje jižní fasádu oranžově a východní modře.</p>
-          <button type="button" class="lab-button lab-button-accent" id="load-test-glb">Načíst testovací GLB</button>
-          <button type="button" class="lab-button" id="reset-scene">Obnovit scénu</button>
-        </section>
-
-        <section class="lab-section" aria-labelledby="stats-heading">
-          <h2 id="stats-heading">Statistiky vykreslení</h2>
+        <details class="lab-section lab-diagnostics">
+          <summary>Diagnostika modelu</summary>
           <dl class="lab-stats">
-            <div><dt>Aktivní model</dt><dd id="stat-model">Placeholder</dd></div>
-            <div><dt>Rozměrový obal</dt><dd id="stat-bounds">22 × 16 × 7,8 m</dd></div>
+            <div><dt>Obal</dt><dd id="stat-bounds">—</dd></div>
+            <div><dt>Načtení a dekódování</dt><dd id="stat-load-time">—</dd></div>
             <div><dt>Draw calls</dt><dd id="stat-calls">—</dd></div>
-            <div><dt>Trojúhelníky</dt><dd id="stat-triangles">—</dd></div>
-            <div><dt>FPS · aktuální</dt><dd id="stat-fps">—</dd></div>
-            <div><dt>Čas načtení</dt><dd id="stat-load-time">—</dd></div>
+            <div><dt>Trojúhelníky ve scéně</dt><dd id="stat-triangles">—</dd></div>
+            <div><dt>FPS</dt><dd id="stat-fps">—</dd></div>
+            <div><dt>Základna</dt><dd id="stat-elevation">—</dd></div>
           </dl>
-        </section>
-
-        <div class="lab-note">FPS je okamžitý údaj konkrétního prohlížeče a zařízení; není to výkonový benchmark.</div>
+          <label class="lab-guides"><input type="checkbox" id="lab-guides"> Metrová mřížka a osy (+X východ, +Z jih)</label>
+          <button type="button" class="lab-button lab-test" id="load-test-glb">Spustit test orientace</button>
+          <p class="lab-help">V testu označuje oranžová jih a modrá východ.</p>
+        </details>
+        <p class="lab-note" id="asset-revision">Architektonická studie</p>
       </aside>
-
-      <section class="lab-viewport" aria-label="Prohlížeč architektonického assetu">
-        <div id="lab-canvas"></div>
-        <div class="lab-viewport-title"><span>V-B14</span><span class="lab-view-separator">/</span><span id="viewport-model">Massing placeholder</span></div>
-        <div class="lab-status" id="lab-status" role="status" aria-live="polite">Připravuji světlo a kameru…</div>
-        <div class="lab-axis-legend"><span><i class="axis-east"></i>+X východ</span><span><i class="axis-south"></i>+Z jih</span></div>
-      </section>
-    </div>
-    <footer class="lab-footer">
-      <span>Rozměry, pivot a orientace vycházejí z neměněného <code>placement.json</code>.</span>
-      <span id="asset-license">Licence a dostupné exporty se řídí <code>asset.json</code>.</span>
-    </footer>
+    </main>
   `;
 
-  const status = element<HTMLElement>(shell, '#lab-status');
-  const manifestState = element<HTMLElement>(shell, '#asset-state');
-  const canvasHost = element<HTMLElement>(shell, '#lab-canvas');
-  const resetButton = element<HTMLButtonElement>(shell, '#reset-scene');
+  const status = element(shell, '#lab-status');
+  const viewportModel = element(shell, '#viewport-model');
+  const manifestState = element(shell, '#asset-state');
   const testButton = element<HTMLButtonElement>(shell, '#load-test-glb');
+  const guides = element<HTMLInputElement>(shell, '#lab-guides');
+  const statBounds = element(shell, '#stat-bounds');
+  const statLoad = element(shell, '#stat-load-time');
+  const statFps = element(shell, '#stat-fps');
+  const statCalls = element(shell, '#stat-calls');
+  const statTriangles = element(shell, '#stat-triangles');
   const lodButtons = Array.from(shell.querySelectorAll<HTMLButtonElement>('[data-lod]'));
-  const outerController = new AbortController();
-  window.addEventListener('pagehide', () => outerController.abort(), { once: true });
+  const viewButtons = Array.from(shell.querySelectorAll<HTMLButtonElement>('[data-view]'));
+  const lifetime = new AbortController();
+  window.addEventListener('pagehide', (event) => {
+    if (!event.persisted) lifetime.abort();
+  });
 
   try {
     const [placement, manifest] = await Promise.all([
-      fetchJson<BuildingPlacement>(placementUrl, outerController.signal),
-      fetchJson<BuildingAssetManifest>(manifestUrl, outerController.signal),
+      fetchJson<BuildingPlacement>(`${assetDirectory}/placement.json`, lifetime.signal),
+      fetchJson<BuildingAssetManifest>(`${assetDirectory}/asset.json`, lifetime.signal),
     ]);
-    if (outerController.signal.aborted) return;
+    if (lifetime.signal.aborted) return;
+    if (manifest.id !== placement.id) throw new Error('Manifest a umístění uvádějí různé budovy.');
 
-    const scene = new Scene();
-    scene.background = new Color('#d8e0df');
-    scene.add(new AmbientLight('#e4ece7', 0.85));
-    scene.add(new HemisphereLight('#d9e7f2', '#6b6657', 1.65));
+    const studio = createStudio(element(shell, '#lab-canvas'), placement);
+    const { scene, renderer, controls, camera } = studio;
+    renderer.shadowMap.autoUpdate = false;
+    renderer.shadowMap.needsUpdate = true;
+    const envelopeText = (width: number, depth: number, height: number) =>
+      `${[width, depth, height].map((value) => number.format(value)).join(' × ')} m`;
+    const placementEnvelope = envelopeText(placement.width_m, placement.depth_m, placement.height_to_roof_m);
+    statBounds.textContent = placementEnvelope;
+    element(shell, '#stat-elevation').textContent = `${number.format(placement.H_base_m)} m Bpv`;
+    element(shell, '#asset-revision').textContent = `Architektonická studie · revize ${manifest.revision}`;
 
-    const translation = new Vector3(placement.east_m, placement.H_base_m - 300, -placement.north_m);
-    const sunlight = new DirectionalLight('#fff0d6', 2.45);
-    sunlight.position.copy(translation).add(new Vector3(-28, 42, 34));
-    sunlight.castShadow = true;
-    sunlight.shadow.mapSize.set(1024, 1024);
-    sunlight.target.position.copy(translation);
-    scene.add(sunlight, sunlight.target);
-
-    const floor = new Mesh(
-      new PlaneGeometry(110, 110),
-      new MeshStandardMaterial({ color: '#b8c0b9', roughness: 0.96 }),
-    );
-    floor.name = 'asset-lab-floor';
-    floor.rotation.x = -Math.PI / 2;
-    floor.position.set(translation.x, translation.y - 0.04, translation.z);
-    floor.receiveShadow = true;
-    scene.add(floor);
-
-    const grid = new GridHelper(110, 55, '#74877f', '#9ca9a2');
-    grid.name = 'asset-lab-grid';
-    grid.position.copy(translation).add(new Vector3(0, -0.02, 0));
-    scene.add(grid);
-
-    const axes = new AxesHelper(12);
-    axes.name = 'asset-lab-axes';
-    axes.position.copy(translation);
-    scene.add(axes);
-
-    let activeRoot = createVb14Massing(placement);
-    scene.add(activeRoot);
-    let activeLabel = 'Massing placeholder';
-    let activeRequest: AbortController | null = null;
-
-    const target = translation.clone().add(new Vector3(0, placement.height_to_roof_m * 0.46, 0));
-    const camera = new PerspectiveCamera(50, 1, 0.1, 1500);
-    const initialCameraPosition = translation.clone().add(new Vector3(42, 31, 48));
-    camera.position.copy(initialCameraPosition);
-    camera.lookAt(target);
-
-    const rendererHandle = createRenderer(canvasHost, camera);
-    const controls = new OrbitControls(camera, rendererHandle.renderer.domElement);
-    controls.target.copy(target);
-    controls.enableDamping = true;
-    controls.dampingFactor = 0.075;
-    controls.minDistance = 11;
-    controls.maxDistance = 180;
-    controls.maxPolarAngle = Math.PI * 0.49;
-    controls.update();
-
-    const replaceRoot = (next: Group, label: string): void => {
-      scene.remove(activeRoot);
-      disposeOwnedObject(activeRoot);
+    let activeRoot: Group | undefined;
+    let activeLod: LodLevel | undefined;
+    let activeRequest: AbortController | undefined;
+    const setStatus = (state: string, message: string) => {
+      status.dataset.state = state;
+      status.textContent = message;
+    };
+    const replaceRoot = (next: Group, label: string, level?: LodLevel) => {
+      if (activeRoot) {
+        scene.remove(activeRoot);
+        disposeOwnedObject(activeRoot);
+      }
       activeRoot = next;
-      activeLabel = label;
-      scene.add(activeRoot);
-      element<HTMLElement>(shell, '#stat-model').textContent = label;
-      element<HTMLElement>(shell, '#viewport-model').textContent = label;
+      activeLod = level;
+      scene.add(next);
+      renderer.shadowMap.needsUpdate = true;
+      viewportModel.textContent = label;
+      lodButtons.forEach((button, index) => button.setAttribute('aria-pressed', String(index === level)));
     };
-
-    const restorePlaceholder = (): void => {
-      if (activeRequest) {
-        activeRequest.abort();
-        activeRequest = null;
-      }
-      if (activeRoot.userData.role !== 'diagnostic-massing') {
-        replaceRoot(createVb14Massing(placement), 'Massing placeholder');
-      }
+    const showFallback = () => {
+      replaceRoot(createVb14Massing(placement), 'V-B14 · náhradní objem');
+      statBounds.textContent = placementEnvelope;
     };
+    lifetime.signal.addEventListener('abort', () => {
+      activeRequest?.abort();
+      studio.dispose();
+    }, { once: true });
 
-    const loadModel = async (url: string, label: string): Promise<void> => {
+    const loadModel = async (url: string, label: string, level?: LodLevel): Promise<void> => {
       activeRequest?.abort();
       const request = new AbortController();
       activeRequest = request;
       const started = performance.now();
-      status.dataset.state = 'loading';
-      status.textContent = `Načítám ${label}…`;
+      let candidate: Group | undefined;
+      setStatus('loading', `Načítám ${label}…`);
+      statLoad.textContent = '—';
       try {
         const gltf = await loadGlb(url, request.signal);
-        if (request.signal.aborted) {
-          disposeOwnedObject(gltf.scene);
-          return;
-        }
-
-        const box = new Box3().setFromObject(gltf.scene);
-        const bounds = box.getSize(new Vector3());
-        const expected = [placement.width_m, placement.height_to_roof_m, placement.depth_m];
-        const actual = [bounds.x, bounds.y, bounds.z];
-        const mismatch = actual.some((value, index) => Math.abs(value - expected[index]!) > 0.02);
-        const duration = performance.now() - started;
-        if (mismatch) {
-          disposeOwnedObject(gltf.scene);
-          throw new Error(`Obal GLB ${format(bounds.x, 3)} × ${format(bounds.z, 3)} × ${format(bounds.y, 3)} m neodpovídá placement.json.`);
-        }
-
-        const placed = placeGlbScene(gltf.scene, placement);
-        replaceRoot(placed, label);
-        element<HTMLElement>(shell, '#stat-load-time').textContent = `${format(duration, 1)} ms`;
-        element<HTMLElement>(shell, '#stat-bounds').textContent = `${format(bounds.x, 2)} × ${format(bounds.z, 2)} × ${format(bounds.y, 2)} m`;
-        status.dataset.state = 'ready';
-        status.textContent = `${label} načten. Pivot a rozměrový obal odpovídají placement.json.`;
+        candidate = gltf.scene;
+        if (request.signal.aborted) return;
+        const bounds = validateGlbEnvelope(candidate, placement);
+        candidate.traverse((object) => {
+          if ('isMesh' in object) {
+            object.castShadow = true;
+            object.receiveShadow = true;
+          }
+        });
+        const placed = placeGlbScene(candidate, placement);
+        replaceRoot(placed, label, level);
+        candidate = undefined;
+        statBounds.textContent = envelopeText(bounds.x, bounds.z, bounds.y);
+        statLoad.textContent = `${number.format(performance.now() - started)} ms`;
+        setStatus('ready', level === undefined ? 'Oranžová označuje jih, modrá východ.' : '');
       } catch (error) {
         if (request.signal.aborted) return;
+        showFallback();
         const message = error instanceof Error ? error.message : String(error);
-        restorePlaceholder();
-        element<HTMLElement>(shell, '#stat-load-time').textContent = `${format(performance.now() - started, 1)} ms`;
-        status.dataset.state = 'error';
-        status.textContent = `${label} se nepodařilo načíst; zobrazen placeholder. ${message}`;
+        setStatus('error', `${label} se nepodařilo načíst. Zobrazuji náhradní objem. ${message}`);
+      } finally {
+        if (candidate) disposeOwnedObject(candidate);
+        if (activeRequest === request) activeRequest = undefined;
       }
     };
 
-    lodButtons.forEach((button) => {
-      button.addEventListener('click', () => {
-        const value = Number(button.dataset.lod) as LodLevel;
-        for (const candidate of lodButtons) candidate.setAttribute('aria-pressed', String(candidate === button));
-        const url = resolveLodUrl(manifest, value);
-        if (!url) {
-          restorePlaceholder();
-          activeLabel = 'Massing placeholder';
-          element<HTMLElement>(shell, '#stat-model').textContent = activeLabel;
-          element<HTMLElement>(shell, '#viewport-model').textContent = activeLabel;
-          element<HTMLElement>(shell, '#stat-bounds').textContent = '22 × 16 × 7,8 m';
-          element<HTMLElement>(shell, '#stat-load-time').textContent = '—';
-          status.dataset.state = 'placeholder';
-          status.textContent = `LOD ${value} zatím nemá GLB export; ponechán hmotový placeholder.`;
-          return;
-        }
-        void loadModel(url, `V-B14 LOD ${value}`);
-      });
+    const selectLod = (level: LodLevel) => {
+      if (level === activeLod) {
+        activeRequest?.abort();
+        setStatus('ready', '');
+        return;
+      }
+      const url = resolveLodUrl(manifest, level);
+      if (url) void loadModel(url, `V-B14 · LOD ${level}`, level);
+    };
+    lodButtons.forEach((button, index) => {
+      const level = levels[index]!;
+      button.disabled = !resolveLodUrl(manifest, level);
+      button.addEventListener('click', () => selectLod(level));
     });
+    const available = levels.filter((level) => resolveLodUrl(manifest, level));
+    const initialLod = available.includes(defaultLod) ? defaultLod : available[0];
+    manifestState.textContent = initialLod === undefined ? 'Žádný export není k dispozici.' : 'LOD 0 ukazuje nejvíc detailů.';
 
+    viewButtons.forEach((button) => {
+      button.addEventListener('click', () => studio.fitView(button.dataset.view as StudioView));
+    });
+    guides.addEventListener('change', () => studio.showGuides(guides.checked));
     testButton.addEventListener('click', () => {
-      for (const candidate of lodButtons) candidate.setAttribute('aria-pressed', 'false');
-      void loadModel(asymmetricTestGlbUrl, 'Nesouměrný testovací GLB');
+      studio.showGuides(true);
+      guides.checked = true;
+      studio.fitView('terrace');
+      void loadModel(orientationTestUrl, 'Test orientace');
     });
 
-    resetButton.addEventListener('click', () => {
-      restorePlaceholder();
-      for (const button of lodButtons) button.setAttribute('aria-pressed', 'false');
-      camera.position.copy(initialCameraPosition);
-      controls.target.copy(target);
+    let frames = 0;
+    let since = performance.now();
+    renderer.setAnimationLoop((time) => {
       controls.update();
-      element<HTMLElement>(shell, '#stat-load-time').textContent = '—';
-      element<HTMLElement>(shell, '#stat-bounds').textContent = '22 × 16 × 7,8 m';
-      status.dataset.state = 'ready';
-      status.textContent = 'Scéna obnovena na hmotový placeholder.';
-    });
-
-    const missingLods = ([0, 1, 2, 3] as const).filter((level) => !resolveLodUrl(manifest, level));
-    manifestState.textContent = missingLods.length === 4
-      ? 'Všechny LOD exporty jsou zatím nedostupné; stránka je nepřednačítá.'
-      : `${4 - missingLods.length} ze 4 LOD exportů je připraveno.`;
-    element<HTMLElement>(shell, '#asset-license').textContent = manifest.license
-      ? `Licence: ${manifest.license}`
-      : 'Licence a zdrojové soubory architektonického modelu zatím nejsou přiděleny.';
-    status.dataset.state = 'ready';
-    status.textContent = 'Asset Lab připraven. Orbitujte tažením a přibližte kolečkem.';
-
-    let frameCount = 0;
-    let fpsWindowStart = performance.now();
-    let previousStatsTime = fpsWindowStart;
-    const resizeObserver = new ResizeObserver(rendererHandle.resize);
-    resizeObserver.observe(canvasHost);
-    rendererHandle.renderer.setAnimationLoop((time) => {
-      controls.update();
-      rendererHandle.renderer.render(scene, camera);
-      frameCount += 1;
-      if (time - previousStatsTime >= 500) {
-        const elapsed = Math.max(1, time - fpsWindowStart);
-        const fps = Math.round(frameCount * 1000 / elapsed);
-        element<HTMLElement>(shell, '#stat-fps').textContent = `${fps}`;
-        element<HTMLElement>(shell, '#stat-calls').textContent = `${rendererHandle.renderer.info.render.calls}`;
-        element<HTMLElement>(shell, '#stat-triangles').textContent = rendererHandle.renderer.info.render.triangles.toLocaleString('cs-CZ');
-        frameCount = 0;
-        fpsWindowStart = time;
-        previousStatsTime = time;
+      renderer.render(scene, camera);
+      frames++;
+      if (time - since >= 750) {
+        const stats = renderer.info.render;
+        statFps.textContent = number.format(Math.round(frames * 1000 / (time - since)));
+        statCalls.textContent = number.format(stats.calls);
+        statTriangles.textContent = number.format(stats.triangles);
+        frames = 0;
+        since = time;
       }
     });
-
-    window.addEventListener('pagehide', () => {
-      outerController.abort();
-      activeRequest?.abort();
-      resizeObserver.disconnect();
-      controls.dispose();
-      rendererHandle.renderer.setAnimationLoop(null);
-      disposeOwnedObject(scene);
-      rendererHandle.dispose();
-    }, { once: true });
+    if (initialLod === undefined) {
+      showFallback();
+      setStatus('error', 'Manifest neobsahuje žádný dostupný model.');
+    } else {
+      selectLod(initialLod);
+    }
   } catch (error) {
-    if (outerController.signal.aborted) return;
+    if (lifetime.signal.aborted) return;
+    lifetime.abort();
     const message = error instanceof Error ? error.message : String(error);
     status.dataset.state = 'error';
-    status.textContent = `Asset Lab se nepodařilo inicializovat: ${message}`;
-    manifestState.textContent = 'Runtime placement nebo manifest nejsou dostupné.';
+    status.textContent = `Prohlížeč modelu se nepodařilo otevřít. ${message}`;
   }
 }

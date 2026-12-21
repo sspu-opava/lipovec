@@ -52,9 +52,10 @@ VR později podle headsetu. V praxi ověřit na konkrétním GPU a mobilním za�
 
 ## Asset Lab P1
 - `app/src/main.ts` volí `/?view=asset-lab`; obrazovku načte dynamickým importem. P0 diagnostika zůstává na `/`.
-- Asset Lab načte jen placement a manifest V-B14. Z manifestu vybere jeden LOD a požádá o jeho URL až po kliknutí; `GLTFLoader` se také importuje dynamicky.
-- `placeGlbScene()` vkládá každou LOD skupinu pod společný root z nezměněného placementu. Před nasazením kontroluje rozměry GLB vůči `placement.json` s tolerancí 0,02 m.
-- Nedostupný LOD i chyba požadavku ponechají massing placeholder. Po zrušení probíhajícího požadavku se případný později dokončený GLB uvolní; při opuštění stránky se zastaví renderer, ovladače a pozorovatel viewportu.
+- Asset Lab načte placement a manifest V-B14, pak vyžádá jeden výchozí LOD 1. Ostatní GLB a kontrolní soubor se přenášejí po výběru. `GLTFLoader` se importuje dynamicky.
+- `validateGlbEnvelope()` porovnává šest mezí lokálního rozměrového obalu s `placement.json`, čímž kontroluje měřítko i střed základny s tolerancí 0,02 m. `placeGlbScene()` aplikuje sdílený posun a rotaci.
+- `createStudio.ts` připravuje rovnou kontrolní plochu, směrové světlo, stíny, odrazy a čtyři pohledy. Při změně rozměrů viewportu se zvolený pohled přizpůsobí obalu.
+- Chyba požadavku přepne na kontrolní objem. Nový požadavek ruší předchozí přenos, případný později dekódovaný model se uvolní. Při odchodu mimo cache historie se uvolní model, odrazová mapa, stínová mapa a ovládání.
 - Zatím neexistuje cache sdílených textur, geometrií ani materiálů. `disposeOwnedObject()` uvolňuje zdroje, které patří jedné scéně/modelu; při budoucím sdílení musí být přidáno počítání referencí.
 - `app/tests/assets/asymmetric-reference.glb` je testovací fixture vytvářená `npm run prepare:test-asset`. Test ji parsuje skutečným GLTFLoaderem a ověřuje obal, pivot a orientaci; nejde o budoucí návrh budovy.
 - Statistiky rendereru zobrazené v UI jsou průběžné hodnoty konkrétního běhu. Bez vizuální kontroly v prohlížeči a uvedení zařízení nejsou reportovaným výkonovým výsledkem.

@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { Box3, Vector3 } from 'three';
 import { resolveLodUrl } from '../src/assets/assetManifest.ts';
-import { parseGlb, placeGlbScene } from '../src/assets/loadGlb.ts';
+import { loadGlb, parseGlb, placeGlbScene, validateGlbEnvelope } from '../src/assets/loadGlb.ts';
 import { placementAngleToThreeY, placementToThreeTranslation } from '../src/geo/placement.ts';
 
 const placement = JSON.parse(await readFile(new URL('../../assets-src/buildings/vrbovec/V-B14/placement.json', import.meta.url), 'utf8'));
@@ -12,12 +12,14 @@ const bytes = await readFile(new URL('./assets/asymmetric-reference.glb', import
 const buffer = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
 
 test('unavailable LODs resolve to placeholders without requests', () => {
-  for (const level of [0, 1, 2, 3]) assert.equal(resolveLodUrl(manifest, level), null);
+  const planned = { ...manifest, lods: { 0: null, 1: null, 2: null, 3: null } };
+  for (const level of [0, 1, 2, 3]) assert.equal(resolveLodUrl(planned, level), null);
 });
 
-test('a configured LOD resolves to its per-building runtime URL', () => {
-  const withLod = { ...manifest, lods: { ...manifest.lods, '2': 'V-B14-lod2.glb' } };
-  assert.equal(resolveLodUrl(withLod, 2), '/world/assets/vrbovec/V-B14/V-B14-lod2.glb');
+test('all four study LODs resolve to their own runtime URLs', () => {
+  for (const level of [0, 1, 2, 3]) {
+    assert.equal(resolveLodUrl(manifest, level), `/world/assets/vrbovec/V-B14/V-B14-lod${level}.glb`);
+  }
 });
 
 test('the asymmetric test GLB parses and matches the V-B14 envelope', async () => {
@@ -45,4 +47,59 @@ test('GLB pivot and south/east markers preserve the shared placement and orienta
   assert.ok(south.z > root.position.z, 'positive local Z is south in Three.js');
   assert.ok(east.x > root.position.x, 'positive local X is east in Three.js');
   assert.ok(Math.abs(south.y - (root.position.y + 1.7)) < 1e-5);
+});
+
+test('a same-size GLB with an offset pivot is rejected', async () => {
+  const { scene } = await parseGlb(buffer);
+  validateGlbEnvelope(scene, placement);
+  scene.position.x = 0.1;
+  assert.throws(() => validateGlbEnvelope(scene, placement), /počátek GLB/);
+});
+
+test('model fetch reports an HTML fallback and respects cancellation', async () => {
+  const url = 'data:text/html,<!doctype html><title>Asset Lab</title>';
+  await assert.rejects(loadGlb(url, new AbortController().signal), /platný soubor GLB/);
+  await assert.rejects(loadGlb(url, AbortSignal.abort()), { name: 'AbortError' });
+});
+
+test('the exported study has consistent placement and strictly cheaper LODs', async (context) => {
+  // Node has no image decoder. Check the embedded JPEG signature and let Three.js parse
+  // the actual GLB structure, geometry, scene transforms and texture bindings.
+  globalThis.self = globalThis;
+  let decodedTextures = 0;
+  globalThis.createImageBitmap = async (blob) => {
+    const bytes = new Uint8Array(await blob.arrayBuffer());
+    assert.deepEqual([...bytes.slice(0, 3)], [0xff, 0xd8, 0xff]);
+    decodedTextures++;
+    return { width: 512, height: 512 };
+  };
+  context.after(() => {
+    delete globalThis.self;
+    delete globalThis.createImageBitmap;
+  });
+  let previousTriangles = Infinity;
+  let previousBytes = Infinity;
+  for (const level of [0, 1, 2, 3]) {
+    const url = new URL(`../../runtime-assets/buildings/vrbovec/V-B14/${manifest.lods[level]}`, import.meta.url);
+    const file = await readFile(url);
+    const { scene } = await parseGlb(file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength));
+    validateGlbEnvelope(scene, placement);
+    const root = placeGlbScene(scene, placement);
+    assert.deepEqual(root.position.toArray(), Object.values(placementToThreeTranslation(placement)));
+    assert.equal(root.rotation.y, placementAngleToThreeY(placement));
+    let triangles = 0;
+    let meshes = 0;
+    scene.traverse((object) => {
+      if (!object.isMesh) return;
+      triangles += (object.geometry.index?.count ?? object.geometry.attributes.position.count) / 3;
+      meshes++;
+    });
+    assert.ok(triangles > 0 && triangles < previousTriangles);
+    assert.ok(file.byteLength < previousBytes);
+    if (level === 3) assert.ok(triangles <= 500);
+    context.diagnostic(`LOD ${level}: ${triangles} triangles, ${meshes} mesh primitives, ${file.byteLength} bytes`);
+    previousTriangles = triangles;
+    previousBytes = file.byteLength;
+  }
+  assert.equal(decodedTextures, 3);
 });
