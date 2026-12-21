@@ -57,12 +57,18 @@ Sektorový streaming, LOD cache, modely dalších budov a náhrada původního r
 
 ## Výsledek kontrol P0
 
-Zapsáno po dokončení kontroly v prohlížeči: 
+- `npm run validate:baseline`: úspěch; 87 jedinečných ID, 6 čtvrtí, 326 bytů a shoda V-B14 ověřeny.
+- `npm run test`: 6/6 testů prošlo.
+- `npm run typecheck`: úspěch v režimu TypeScript `strict`.
+- `npm run build`: úspěch; Vite 8.4.5 vytvořil produkční build. JavaScript bundle má 596,31 kB minifikovaně / 148,84 kB gzip. Vite hlásí překročení výchozí hranice 500 kB; P0 z toho neodvozuje FPS.
+- Produkční preview na portu 4173 vrátilo HTTP 200 pro `/`, placement V-B14 i výřez terénu. Placement endpoint obsahuje E −740,544 m, N 304,518 m a základnu 365,06 m Bpv; terrain endpoint vrací 64 × 64 vzorků, krok 2 m, datum Bpv.
+- Vizuální kontrola skutečného WebGL/GPU nebyla potvrzena. Spravovaný browser host opakovaně vrátil `browser access host is unavailable`; není proto doložen screenshot ani výkon/FPS. Produkční HTTP smoke test tuto kontrolu nenahrazuje.
 
 ## Doporučení pro P1
 
-1. Rozšířit diagnostickou stránku na samostatný Asset Lab pro jedinou budovu V-B14; ponechat jeden stabilní pivot a rozměrový obal.
-2. Připravit záměrně nesouměrný testovací GLB a ověřit orientaci, měřítko a chybový placeholder při nedostupném souboru.
-3. Načítat pouze zvolený LOD na požádání a doplnit zrušení načítání, obnovu scény a test uvolňování zdrojů při opakovaném otevření.
-4. Zaznamenávat skutečné draw calls, počet trojúhelníků, dobu načtení a FPS na uvedeném zařízení; cílové hodnoty v roadmapě jsou odhady, nikoli výsledek měření.
-5. Zachovat v registru a kontrolních testech všech 87 původních ID, dokud P3 nepřidá V-B14 do kompletního výřezu Vrbovce.
+1. Obnovit přístup k řízenému browser hostu a dokončit vizuální kontrolu WebGL, měřítka, orientace a kontaktu s terénem na běžném PC.
+2. Rozšířit diagnostickou stránku na samostatný Asset Lab pro jedinou budovu V-B14; ponechat jeden stabilní pivot a rozměrový obal.
+3. Připravit záměrně nesouměrný testovací GLB a ověřit orientaci, měřítko a chybový placeholder při nedostupném souboru.
+4. Načítat pouze zvolený LOD na požádání a doplnit zrušení načítání, obnovu scény a test uvolňování zdrojů při opakovaném otevření.
+5. Zaznamenávat skutečné draw calls, počet trojúhelníků, dobu načtení a FPS na uvedeném zařízení; cílové hodnoty v roadmapě jsou odhady, nikoli výsledek měření.
+6. Zachovat v registru a kontrolních testech všech 87 původních ID, dokud P3 nepřidá V-B14 do kompletního výřezu Vrbovce.

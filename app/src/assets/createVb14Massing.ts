@@ -76,7 +76,7 @@ export function createVb14Massing(placement: BuildingPlacement): Group {
   const floorHeight = placement.height_to_roof_m / placement.floors;
   const roofHeight = 0.2;
 
-  addBox(
+  const lowerVolume = addBox(
     group,
     lowerMaterial,
     placement.width_m,
@@ -86,7 +86,8 @@ export function createVb14Massing(placement: BuildingPlacement): Group {
     floorHeight / 2,
     0,
   );
-  addBox(
+  lowerVolume.name = `${placement.id}-lower-volume`;
+  const upperVolume = addBox(
     group,
     upperMaterial,
     placement.width_m,
@@ -96,7 +97,8 @@ export function createVb14Massing(placement: BuildingPlacement): Group {
     floorHeight + (floorHeight - roofHeight) / 2,
     0,
   );
-  addBox(
+  upperVolume.name = `${placement.id}-upper-volume`;
+  const roof = addBox(
     group,
     roofMaterial,
     placement.width_m,
@@ -106,8 +108,19 @@ export function createVb14Massing(placement: BuildingPlacement): Group {
     placement.height_to_roof_m - roofHeight / 2,
     0,
   );
+  roof.name = `${placement.id}-roof`;
 
   // This colored marker identifies the south-facing facade for orientation checks.
-  addBox(group, accentMaterial, 4.5, 0.34, 0.12, -placement.width_m / 2 + 4.5, 1.7, placement.depth_m / 2 + 0.07);
+  const southMarker = addBox(
+    group,
+    accentMaterial,
+    4.5,
+    0.34,
+    0.12,
+    -placement.width_m / 2 + 4.5,
+    1.7,
+    placement.depth_m / 2 - 0.06,
+  );
+  southMarker.name = `${placement.id}-south-marker`;
   return group;
 }

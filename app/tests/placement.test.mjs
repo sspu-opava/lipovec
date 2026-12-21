@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { footprintToThreeWorld, placementAngleToThreeY, placementToThreeTranslation } from '../src/geo/placement.ts';
+import { createVb14Massing } from '../src/assets/createVb14Massing.ts';
 
 const placement = JSON.parse(await readFile(new URL('../../assets-src/buildings/vrbovec/V-B14/placement.json', import.meta.url), 'utf8'));
 
@@ -29,4 +30,28 @@ test('the rotated footprint returns to the placement coordinates and preserves i
   assert.ok(Math.abs(edgeLength(corners[0], corners[1]) - placement.width_m) < 0.01);
   assert.ok(Math.abs(edgeLength(corners[1], corners[2]) - placement.depth_m) < 0.01);
   assert.ok(Math.abs(placement.H_roof_m - placement.H_base_m - placement.height_to_roof_m) < 1e-9);
+});
+
+test('diagnostic massing uses the recorded pivot, exact body envelope and facade direction', () => {
+  const massing = createVb14Massing(placement);
+  const lowerVolume = massing.children.find((child) => child.name === 'V-B14-lower-volume');
+  const roof = massing.children.find((child) => child.name === 'V-B14-roof');
+  const southMarker = massing.children.find((child) => child.name === 'V-B14-south-marker');
+  assert.ok(lowerVolume && roof && southMarker);
+  assert.equal(massing.position.x, placement.east_m);
+  assert.equal(massing.position.y, placement.H_base_m - 300);
+  assert.equal(massing.position.z, -placement.north_m);
+  assert.equal(massing.rotation.y, placementAngleToThreeY(placement));
+  assert.deepEqual(massing.userData, {
+    id: 'V-B14',
+    role: 'diagnostic-massing',
+    width_m: 22,
+    depth_m: 16,
+    height_m: 7.8,
+    vertical_datum: 'Bpv',
+  });
+  assert.equal(lowerVolume.geometry.parameters.width, placement.width_m);
+  assert.equal(lowerVolume.geometry.parameters.depth, placement.depth_m);
+  assert.ok(Math.abs(roof.position.y + roof.geometry.parameters.height / 2 - placement.height_to_roof_m) < 1e-9);
+  assert.ok(southMarker.position.z + southMarker.geometry.parameters.depth / 2 <= placement.depth_m / 2 + 1e-12);
 });

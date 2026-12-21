@@ -1,12 +1,14 @@
 # Roadmap pilotního objektu
 
-## Etapa P0 – reprodukovatelný základ (dokončeno)
+## Etapa P0 – reprodukovatelný základ (implementace dokončena, vizuální WebGL kontrola otevřená)
 - [x] Zachován původní referenční import; `data/world/master` zůstává zdrojem společného plánu a inventáře.
 - [x] Založen kořenový Git repozitář, připnuta verze Vite/TypeScript/Three.js a vytvořen `package-lock.json`.
 - [x] Validován inventář 87 budov, 6 čtvrtí a 326 plánovaných bytů.
 - [x] Přidány testy metrického transformu, orientace, rozměrového obalu a lokálního výškového rastru.
 - [x] Připravena modulární diagnostická aplikace a lokální výřez terénu s placeholderem V-B14.
-- [x] Ověřeny typecheck, testy, produkční build a prohlížeč WebGL; výsledky jsou v README.md.
+- [x] Ověřeny baseline data, šest testů, strict typecheck a produkční build; výsledky jsou v README.md.
+- [x] Produkční preview a oba runtime datové endpointy vrátily HTTP 200.
+- [ ] Vizuální kontrola v reálném WebGL prohlížeči; spravovaný browser host vrací `browser access host is unavailable`. Výkon/FPS nebyl měřen.
 - [x] Zapsána dokumentace a vytvořen commit etapy P0.
 
 ## Etapa P1 – Asset Lab
