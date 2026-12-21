@@ -1,0 +1,53 @@
+{
+  "id": "V-B14",
+  "name": "Rodinná terasa D",
+  "district": "Vrbovec",
+  "district_code": "V",
+  "type": "terrace",
+  "east_m": -740.5440177022548,
+  "north_m": 304.51772939801435,
+  "lon": 18.01179444827585,
+  "lat": 49.89547454546589,
+  "H_base_m": 365.06,
+  "H_min_m": 364.24,
+  "H_max_m": 365.87,
+  "width_m": 22,
+  "depth_m": 16,
+  "angle_deg_ccw_from_east": -0.0074146505606728945,
+  "floors": 2,
+  "height_to_roof_m": 7.8,
+  "H_roof_m": 372.86,
+  "dwellings": 4,
+  "footprint_m2": 352,
+  "facade": "dřevo a minerální omítka",
+  "foundation": "stupňovaný sokl dle DMR",
+  "coordinate_reference": "+proj=aeqd +lat_0=49.8927372 +lon_0=18.0221011 +datum=WGS84 +units=m +no_defs +type=crs",
+  "vertical_datum": "Bpv",
+  "three_translation_m": [
+    -740.5440177022548,
+    65.06,
+    -304.51772939801435
+  ],
+  "footprint_local_EN_m": [
+    [
+      -751.5450529072106,
+      296.5191529565374
+    ],
+    [
+      -729.5450530868387,
+      296.51630593821653
+    ],
+    [
+      -729.5429824952938,
+      312.51630583890585
+    ],
+    [
+      -751.5429823180075,
+      312.51915285778927
+    ],
+    [
+      -751.5450529072106,
+      296.5191529565374
+    ]
+  ]
+}

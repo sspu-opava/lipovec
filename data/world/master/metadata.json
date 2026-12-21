@@ -1,0 +1,24 @@
+{
+  "crs_proj4": "+proj=aeqd +lat_0=49.8927372 +lon_0=18.0221011 +datum=WGS84 +units=m +no_defs +type=crs",
+  "origin_lon_lat": [
+    18.0221011,
+    49.8927372
+  ],
+  "extent_EN_m": [
+    -2350,
+    -1850,
+    1550,
+    1650
+  ],
+  "grid_cols": 1950,
+  "grid_rows": 1750,
+  "pixel_size_m": 2,
+  "pixel_center_upper_left_EN": [
+    -2349,
+    1649
+  ],
+  "height_encoding": "220+230*uint16/65535",
+  "vertical_datum": "Bpv",
+  "height_min_m": 236.676513671875,
+  "height_max_m": 413.9181823730469
+}

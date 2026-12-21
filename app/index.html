@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#e9eeeb" />
+    <meta name="description" content="Technická diagnostická scéna pro georeferencovaný pilotní objekt V-B14." />
+    <link rel="icon" type="image/svg+xml" href="/lipovec-mark.svg" />
+    <title>Kronika krajiny · Diagnostika P0</title>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 19 10.1 6l3.2 6.4 2.2-4.3L20 19H4Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m8.1 10.2 2 1.1M15.5 11.6l1.5 1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+          </span>
+          Kronika krajiny
+        </div>
+        <div class="topbar-meta">Mokré Lazce · technologický pilot</div>
+      </header>
+
+      <div class="workspace">
+        <aside class="inspector" aria-labelledby="page-title">
+          <div class="inspector-head">
+            <p class="eyebrow">Etapa P0 / souřadnicová kontrola</p>
+            <h1 id="page-title">Referenční objekt</h1>
+            <p class="subtitle">V-B14 · Rodinná terasa D · Vrbovec</p>
+            <span class="object-chip">Massing placeholder</span>
+          </div>
+          <div class="rule"></div>
+          <section class="data-section" aria-labelledby="position-title">
+            <h2 class="section-title" id="position-title">Poloha</h2>
+            <div class="data-row"><span class="data-label">AEQD · E/N</span><span class="data-value" id="placement-coordinate">—</span></div>
+            <div class="data-row"><span class="data-label">WGS84</span><span class="data-value long" id="placement-wgs84">—</span></div>
+            <div class="data-row"><span class="data-label">Three.js · X/Y/Z</span><span class="data-value long" id="placement-world">—</span></div>
+          </section>
+          <section class="data-section" aria-labelledby="shape-title">
+            <h2 class="section-title" id="shape-title">Rozměry a orientace</h2>
+            <div class="data-row"><span class="data-label">Obal · š × h × v</span><span class="data-value" id="placement-envelope">—</span></div>
+            <div class="data-row"><span class="data-label">Orientace</span><span class="data-value" id="placement-angle">—</span></div>
+          </section>
+          <section class="data-section" aria-labelledby="height-title">
+            <h2 class="section-title" id="height-title">Výškový datum Bpv</h2>
+            <div class="data-row"><span class="data-label">Základna · Y</span><span class="data-value" id="placement-height">—</span></div>
+            <div class="data-row"><span class="data-label">Rozsah výřezu</span><span class="data-value" id="terrain-elevation">—</span></div>
+          </section>
+          <div class="notice">
+            <strong>Omezení podkladu</strong>
+            Rastr má rozestup vzorků 2 m. Nevyjadřuje zeměměřickou přesnost; rozsah terénu kolem půdorysu zahrnuje převýšení uvedené v placement.json.
+          </div>
+        </aside>
+
+        <section class="viewer" aria-label="3D diagnostická scéna">
+          <div id="scene"></div>
+          <div class="viewer-heading">
+            <p class="eyebrow">Vrbovec / lokální výřez</p>
+            <h2>Terén a hmotový model</h2>
+          </div>
+          <div class="viewer-tools">
+            <button class="tool-button" id="toggle-wireframe" type="button" aria-pressed="false">Zobrazit síť</button>
+            <button class="tool-button" id="reset-view" type="button">Obnovit pohled</button>
+          </div>
+          <div class="load-status" id="load-status" role="status" aria-live="polite">Připravuji diagnostickou scénu…</div>
+          <div class="viewer-caption">DMR reference · krok 2 m</div>
+        </section>
+      </div>
+      <footer class="footer">
+        <span>Výškopis: ČÚZK DMR 5G v původním referenčním importu, výřez pro vizualizaci P0.</span>
+        <span>OSM a úplný katalog 87 budov zůstávají v referenčních datech.</span>
+      </footer>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

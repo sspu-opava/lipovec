@@ -1,0 +1,33 @@
+# Node / Vite
+node_modules/
+dist/
+.vite/
+coverage/
+*.log
+.env
+.env.*
+!.env.example
+# Local imported reference baseline; keep a separate backup.
+/legacy/*
+!/legacy/README.md
+# Large source files: keep separate copies until Git LFS is configured.
+*.blend
+*.blend1
+*.blend2
+*.tif
+*.tiff
+*.exr
+*.hdr
+*.glb
+*.ktx2
+*.zip
+# Runtime packages produced by tools, not original artwork.
+/runtime-assets/*
+!/runtime-assets/README.md
+!/runtime-assets/terrain/
+!/runtime-assets/terrain/v-b14-reference-grid.json
+/app/public/world/*
+!/app/public/world/README.md
+__pycache__/
+.DS_Store
+Thumbs.db

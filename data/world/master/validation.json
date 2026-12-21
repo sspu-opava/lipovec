@@ -1,0 +1,83 @@
+{
+  "terrain_samples": 3412500,
+  "native_2m_cells": 2475198,
+  "coverage_pct": 72.53327472527472,
+  "elevation_range": [
+    236.676513671875,
+    413.9181823730469
+  ],
+  "numeric_encoding_error_m": 0.0017624128380475668,
+  "virtual_encoding_error_m": 0.0017624128380475668,
+  "max_virtual_adjustment": 3.853790283203125,
+  "district_coverage": [
+    {
+      "district": "Vrbovec",
+      "detail_coverage_pct": 100.0,
+      "samples": 55604
+    },
+    {
+      "district": "Lipovice",
+      "detail_coverage_pct": 100.0,
+      "samples": 115536
+    },
+    {
+      "district": "Pohořelice",
+      "detail_coverage_pct": 100.0,
+      "samples": 73397
+    },
+    {
+      "district": "Dubinka",
+      "detail_coverage_pct": 100.0,
+      "samples": 32464
+    },
+    {
+      "district": "Úhorky",
+      "detail_coverage_pct": 100.0,
+      "samples": 57288
+    },
+    {
+      "district": "Černý les",
+      "detail_coverage_pct": 100.0,
+      "samples": 73767
+    }
+  ],
+  "links": [
+    {
+      "name": "Vrbovec ↔ Lipovice",
+      "a": "V-R01",
+      "b": "L-R01",
+      "distance_m": 0.0
+    },
+    {
+      "name": "Dubinka ↔ Vrbovec",
+      "a": "D-P02",
+      "b": "V-P05",
+      "distance_m": 0.0
+    },
+    {
+      "name": "Úhorky ↔ Vrbovec",
+      "a": "U-P01",
+      "b": "V-AR03",
+      "distance_m": 0.0
+    },
+    {
+      "name": "Úhorky ↔ Lipovice",
+      "a": "U-P03",
+      "b": "L-R05",
+      "distance_m": 0.0
+    },
+    {
+      "name": "Lipovice ↔ Pohořelice",
+      "a": "L-C02",
+      "b": "P-R01",
+      "distance_m": 0.0
+    }
+  ],
+  "tiles": 360,
+  "fine_tiles": 96,
+  "buildings": 87,
+  "flats": 326,
+  "osm": 367,
+  "cameras": 28,
+  "ar": 18
+}

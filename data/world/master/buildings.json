@@ -1,0 +1,4579 @@
+{
+  "projection": "+proj=aeqd +lat_0=49.8927372 +lon_0=18.0221011 +datum=WGS84 +units=m +no_defs +type=crs",
+  "vertical_datum": "Bpv",
+  "three_y_offset_m": 300,
+  "buildings": [
+    {
+      "id": "V-B01",
+      "name": "Malá základní škola",
+      "kind": "building",
+      "status": "návrh, pouze virtuální",
+      "type": "civic",
+      "east_m": -798.5192993951129,
+      "north_m": 495.52523405697104,
+      "lon": 18.010987172689013,
+      "lat": 49.8971917463347,
+      "H_base_m": 362.61,
+      "H_min_m": 361.05,
+      "H_max_m": 363.28,
+      "terrain_diff_m": 2.22,
+      "width_m": 38,
+      "depth_m": 22,
+      "angle_deg_ccw_from_east": -0.0074146867221099875,
+      "floors": 2,
+      "height_to_roof_m": 9.5,
+      "H_roof_m": 372.11,
+      "dwellings": 0,
+      "footprint_m2": 836,
+      "facade": "kámen, dřevo, světlá omítka",
+      "foundation": "stupňovaný sokl dle DMR",
+      "zone_id": "V-Z02",
+      "original_id": "V-B01",
+      "district": "Vrbovec",
+      "district_code": "V",
+      "footprint_EN_m": [
+        [
+          -817.5207228059737,
+          484.52769291979644
+        ],
+        [
+          -779.5207230867933,
+          484.52277531676833
+        ],
+        [
+          -779.5178759817815,
+          506.5227751883541
+        ],
+        [
+          -817.5178757025936,
+          506.52769279337264
+        ],
+        [
+          -817.5207228059737,
+          484.52769291979644
+        ]
+      ],
+      "visual_asset_id": "V-B01",
+      "asset_state": "planned"
+    },
+    {
+      "id": "V-B02",
+      "name": "Dílna a dětské komunitní centrum",
+      "kind": "building",
+      "status": "návrh, pouze virtuální",
+      "type": "civic",
+      "east_m": -804.5246053078268,
+      "north_m": 454.52601075560705,
+      "lon": 18.01090367512061,
+      "lat": 49.89682313000811,
+      "H_base_m": 364.09,
+      "H_min_m": 363.21,
+      "H_max_m": 365.67,
+      "terrain_diff_m": 2.46,
+      "width_m": 26,
+      "depth_m": 18,
+      "angle_deg_ccw_from_east": -0.007414669281157203,
+      "floors": 2,
+      "height_to_roof_m": 8.5,
+      "H_roof_m": 372.59,
+      "dwellings": 0,
+      "footprint_m2": 468,
+      "facade": "kámen, dřevo, světlá omítka",
+      "foundation": "stupňovaný sokl dle DMR",
+      "zone_id": "V-Z02",
+      "original_id": "V-B02",
+      "district": "Vrbovec",
+      "district_code": "V",
+      "footprint_EN_m": [
+        [
+          -817.5257699292529,
+          445.5276931408909
+        ],
+        [
+          -791.5257701258906,
+          445.5243284724356
+        ],
+        [
+          -791.5234406846864,
+          463.5243283687686
+        ],
+        [
+          -817.5234404903578,
+          463.52769304046126
+        ],
+        [
+          -817.5257699292529,
+          445.5276931408909
+        ]
+      ],
+      "visual_asset_id": "V-B02",
+      "asset_state": "planned"
+    },
+    {
+      "id": "V-B03",
+      "name": "Sousedský obchod a kavárna",
+      "kind": "building",
+      "status": "návrh, pouze virtuální",
+      "type": "mixed",
+      "east_m": -631.5205947710812,
+      "north_m": 485.503622440793,
+      "lon": 18.01331150538239,
+      "lat": 49.89710184533344,
+      "H_base_m": 347.49,
+      "H_min_m": 346.0,
+      "H_max_m": 349.02,
+      "terrain_diff_m": 3.02,
+      "width_m": 28,
+      "depth_m": 18,
+      "angle_deg_ccw_from_east": -0.007414762509796598,
+      "floors": 2,
+      "height_to_roof_m": 8.5,
+      "H_roof_m": 355.99,
+      "dwellings": 2,
+      "footprint_m2": 504,
+      "facade": "dřevěné lamely, sklo, omítka",
+      "foundation": "stupňovaný sokl dle DMR",
+      "zone_id": "V-Z01",
+      "original_id": "V-B03",
+      "district": "Vrbovec",
+      "district_code": "V",
+      "footprint_EN_m": [
+        [
+          -645.5217593953629,
+          476.5054342662123
+        ],
+        [
+          -617.5217596039504,
+          476.5018107342065
+        ],
+        [
+          -617.5194301444889,
+          494.5018106125812
+        ],
+        [
+          -645.519429937535,
+          494.5054341451454
+        ],
+        [
+          -645.5217593953629,
+          476.5054342662123
+        ]
+      ],
+      "visual_asset_id": "V-B03",
+      "asset_state": "planned"
+    },
+    {
+      "id": "V-B04",
+      "name": "Dům přírody a lesní ateliér",
+      "kind": "building",
+      "status": "návrh, pouze virtuální",
+      "type": "museum",
+      "east_m": -678.5174884784512,
+      "north_m": 509.50970463392935,
+      "lon": 18.01265735372942,
+      "lat": 49.897317623378854,
+      "H_base_m": 349.74,
+      "H_min_m": 347.83,
+      "H_max_m": 351.63,
+      "terrain_diff_m": 3.8,
+      "width_m": 22,
+      "depth_m": 16,
+      "angle_deg_ccw_from_east": -0.007414743484200385,
+      "floors": 2,
+      "height_to_roof_m": 8.0,
+      "H_roof_m": 357.74,
+      "dwellings": 0,
+      "footprint_m2": 352,
+      "facade": "dřevo, kámen, sklo",
+      "foundation": "stupňovaný sokl dle DMR",
+      "zone_id": "V-Z01",
+      "original_id": "V-B04",
+      "district": "Vrbovec",
+      "district_code": "V",
+      "footprint_EN_m": [
+        [
+          -689.518523712364,
+          501.5111282132026
+        ],
+        [
+          -667.5185238745179,
+          501.5082811564561
+        ],
+        [
+          -667.5164532418152,
+          517.5082810519732
+        ],
+        [
+          -689.5164530823217,
+          517.5111281103424
+        ],
+        [
+          -689.518523712364,
+          501.5111282132026
+        ]
+      ],
+      "visual_asset_id": "V-B04",
+      "asset_state": "planned"
+    },
+    {
+      "id": "V-B05",
+      "name": "Zahradní dům A",
+      "kind": "building",
+      "status": "návrh, pouze virtuální",
+      "type": "apartment",
+      "east_m": -826.5345699310349,
+      "north_m": 377.5288582164536,
+      "lon": 18.010597503601,
+      "lat": 49.89613084810509,
+      "H_base_m": 368.79,
+      "H_min_m": 368.18,
+      "H_max_m": 369.61,
+      "terrain_diff_m": 1.43,
+      "width_m": 26,
+      "depth_m": 18,
+      "angle_deg_ccw_from_east": -0.007414633630176067,
+      "floors": 3,
+      "height_to_roof_m": 10.5,
+      "H_roof_m": 379.29,
+      "dwellings": 6,
+      "footprint_m2": 468,
+      "facade": "světlá omítka, dřevo, kámen",
+      "foundation": "stupňovaný sokl dle DMR",
+      "zone_id": "V-Z03",
+      "original_id": "V-B05",
+      "district": "Vrbovec",
+      "district_code": "V",
+      "footprint_EN_m": [
+        [
+          -839.5357345401355,
+          368.53054059310375
+        ],
+        [
+          -813.5357347442149,
+          368.52717594067445
+        ],
+        [
+          -813.5334053199279,
+          386.52717583797227
+        ],
+        [
+          -839.5334051179707,
+          386.5305404925331
+        ],
+        [
+          -839.5357345401355,
+          368.53054059310375
+        ]
+      ],
+      "visual_asset_id": "V-B05",
+      "asset_state": "planned"
+    },
+    {
+      "id": "V-B06",
+      "name": "Zahradní dům B",
+      "kind": "building",
+      "status": "návrh, pouze virtuální",
+      "type": "apartment",
+      "east_m": -851.5389697475285,
+      "north_m": 343.53209364619573,
+      "lon": 18.010249570609975,
+      "lat": 49.895825161140564,
+      "H_base_m": 370.84,
+      "H_min_m": 369.93,
+      "H_max_m": 371.19,
+      "terrain_diff_m": 1.27,
+      "width_m": 26,
+      "depth_m": 18,
+      "angle_deg_ccw_from_east": -0.0074146229036357505,
+      "floors": 3,
+      "height_to_roof_m": 10.5,
+      "H_roof_m": 381.34,
+      "dwellings": 6,
+      "footprint_m2": 468,
+      "facade": "světlá omítka, dřevo, kámen",
+      "foundation": "stupňovaný sokl dle DMR",
+      "zone_id": "V-Z03",
+      "original_id": "V-B06",
+      "district": "Vrbovec",
+      "district_code": "V",
+      "footprint_EN_m": [
+        [
+          -864.5401343499824,
+          334.53377601521345
+        ],
+        [
+          -838.5401345576124,
+          334.530411373346
+        ],
+        [
+          -838.5378051426698,
+          352.5304112733283
+        ],
+        [
+          -864.5378049359994,
+          352.5337759167849
+        ],
+        [
+          -864.5401343499824,
+          334.53377601521345
+        ]
+      ],
+      "visual_asset_id": "V-B06",
+      "asset_state": "planned"
+    },
+    {
+      "id": "V-B07",
+      "name": "Zahradní dům C",
+      "kind": "building",
+      "status": "návrh, pouze virtuální",
+      "type": "apartment",
+      "east_m": -861.5436284878053,
+      "north_m": 307.53338793516747,
+      "lon": 18.010110408201758,
+      "lat": 49.89550149620059,
+      "H_base_m": 371.98,
+      "H_min_m": 371.15,
+      "H_max_m": 372.32,
+      "terrain_diff_m": 1.16,
+      "width_m": 26,
+      "depth_m": 18,
+      "angle_deg_ccw_from_east": -0.007414595515673811,
+      "floors": 3,
+      "height_to_roof_m": 10.5,
+      "H_roof_m": 382.48,
+      "dwellings": 6,
+      "footprint_m2": 468,
+      "facade": "světlá omítka, dřevo, kámen",
+      "foundation": "stupňovaný sokl dle DMR",
+      "zone_id": "V-Z03",
+      "original_id": "V-B07",
+      "district": "Vrbovec",
+      "district_code": "V",
+      "footprint_EN_m": [
+        [
+          -874.5447930847445,
+          298.53507030209903
+        ],
+        [
+          -848.5447932962675,
+          298.531705665612
+        ],
+        [
+          -848.5424638886094,
+          316.5317055669422
+        ],
+        [
+          -874.542463679387,
+          316.53507020315044
+        ],
+        [
+          -874.5447930847445,
+          298.53507030209903
+        ]
+      ],
+      "visual_asset_id": "V-B07",
+      "asset_state": "planned"
+    },
+    {
+      "id": "V-B08",
+      "name": "Rodinná terasa A",
+      "kind": "building",
+      "status": "návrh, pouze virtuální",
+      "type": "terrace",
+      "east_m": -877.5489342167341,
+      "north_m": 266.5354586983743,
+      "lon": 18.009887744451397,
+      "lat": 49.89513287619481,
+      "H_base_m": 373.02,
+      "H_min_m": 372.31,
+      "H_max_m": 373.14,
+      "terrain_diff_m": 0.83,
+      "width_m": 24,
+      "depth_m": 16,
+      "angle_deg_ccw_from_east": -0.007414578675767523,
+      "floors": 2,
+      "height_to_roof_m": 7.8,
+      "H_roof_m": 380.82,
+      "dwellings": 4,
+      "footprint_m2": 384,
+      "facade": "dřevo a minerální omítka",
+      "foundation": "stupňovaný sokl dle DMR",
+      "zone_id": "V-Z03",
+      "original_id": "V-B08",
+      "district": "Vrbovec",
+      "district_code": "V",
+      "footprint_EN_m": [
+        [
+          -889.5499694047118,
+          258.5370116454202
+        ],
+        [
+          -865.549969602776,
+          258.53390583738064
+        ],
+        [
+          -865.5478990272268,
+          274.5339057493857
+        ],
+        [
+          -889.5478988305946,
+          274.5370115614896
+        ],
+        [
+          -889.5499694047118,
+          258.5370116454202
+        ]
+      ],
+      "visual_asset_id": "V-B08",
+      "asset_state": "planned"
+    },
+    {
+      "id": "V-B09",
+      "name": "Rodinná terasa B",
+      "kind": "building",
+      "status": "návrh, pouze virtuální",
+      "type": "terrace",
+      "east_m": -864.553851933307,
+      "north_m": 228.53377659038674,
+      "lon": 18.01006868946926,
+      "lat": 49.89479123643828,
+      "H_base_m": 373.21,
+      "H_min_m": 372.54,
+      "H_max_m": 373.67,
+      "terrain_diff_m": 1.13,
+      "width_m": 24,
+      "depth_m": 16,
+      "angle_deg_ccw_from_east": -0.0074145643934224025,
+      "floors": 2,
+      "height_to_roof_m": 7.8,
+      "H_roof_m": 381.01,
+      "dwellings": 4,
+      "footprint_m2": 384,
+      "facade": "dřevo a minerální omítka",
+      "foundation": "stupňovaný sokl dle DMR",
+      "zone_id": "V-Z03",
+      "original_id": "V-B09",
+      "district": "Vrbovec",
+      "district_code": "V",
+      "footprint_EN_m": [
+        [
+          -876.5548871163212,
+          220.53532953686562
+        ],
+        [
+          -852.554887318294,
+          220.53222373074266
+        ],
+        [
+          -852.5528167489922,
+          236.53222364321547
+        ],
+        [
+          -876.5528165483436,
+          236.535329451349
+        ],
+        [
+          -876.5548871163212,
+          220.53532953686562
+        ]
+      ],
+      "visual_asset_id": "V-B09",
+      "asset_state": "planned"
+    },
+    {
+      "id": "V-B10",
+      "name": "Dům Louka A",
+      "kind": "building",
+      "status": "návrh, pouze virtuální",
+      "type": "apartment",
+      "east_m": -744.5348293976141,
+      "north_m": 375.51824660375456,
+      "lon": 18.011738768759212,
+      "lat": 49.89611287906042,
+      "H_base_m": 363.15,
+      "H_min_m": 361.72,
+      "H_max_m": 364.38,
+      "terrain_diff_m": 2.67,
+      "width_m": 26,
+      "depth_m": 18,
+      "angle_deg_ccw_from_east": -0.007414676577047137,
+      "floors": 3,
+      "height_to_roof_m": 10.5,
+      "H_roof_m": 373.65,
+      "dwellings": 6,
+      "footprint_m2": 468,
+      "facade": "světlá omítka, dřevo, kámen",
+      "foundation": "stupňovaný sokl dle DMR",
+      "zone_id": "V-Z04",
+      "original_id": "V-B10",
+      "district": "Vrbovec",
+      "district_code": "V",
+      "footprint_EN_m": [
+        [
+          -757.5359940091234,
+          366.51992899261097
+        ],
+        [
+          -731.5359942131217,
+          366.51656432457196
+        ],
+        [
+          -731.5336647847621,
+          384.51656421283514
+        ],
+        [
+          -757.5336645814887,
+          384.51992888386013
+        ],
+        [
+          -757.5359940091234,
+          366.51992899261097
+        ]
+      ],
+      "visual_asset_id": "V-B10",
+      "asset_state": "planned"
+    },
+    {
+      "id": "V-B11",
+      "name": "Dům Louka B",
+      "kind": "building",
+      "status": "návrh, pouze virtuální",
+      "type": "apartment",
+      "east_m": -706.5353473465309,
+      "north_m": 371.5133290301157,
+      "lon": 18.012267647526958,
+      "lat": 49.896076918429806,
+      "H_base_m": 360.09,
+      "H_min_m": 358.7,
+      "H_max_m": 361.52,
+      "terrain_diff_m": 2.81,
+      "width_m": 27,
+      "depth_m": 19,
+      "angle_deg_ccw_from_east": -0.007414687907470026,
+      "floors": 3,
+      "height_to_roof_m": 11.0,
+      "H_roof_m": 371.09,
+      "dwellings": 8,
+      "footprint_m2": 513,
+      "facade": "světlá omítka, dřevo, kámen",
+      "foundation": "stupňovaný sokl dle DMR",
+      "zone_id": "V-Z04",
+      "original_id": "V-B11",
+      "district": "Vrbovec",
+      "district_code": "V",
+      "footprint_EN_m": [
+        [
+          -720.0365766606369,
+          362.0150761317963
+        ],
+        [
+          -693.036576873918,
+          362.01158204661306
+        ],
+        [
+          -693.0341180299425,
+          381.0115819247605
+        ],
+        [
+          -720.0341178190212,
+          381.01507601249153
+        ],
+        [
+          -720.0365766606369,
+          362.0150761317963
+        ]
+      ],
+      "visual_asset_id": "V-B11",
+      "asset_state": "planned"
+    },
+    {
+      "id": "V-B12",
+      "name": "Dům Louka C",
+      "kind": "building",
+      "status": "návrh, pouze virtuální",
+      "type": "apartment",
+      "east_m": -666.5361241377011,
+      "north_m": 365.50815263801144,
+      "lon": 18.012824361031253,
+      "lat": 49.896022974054,
+      "H_base_m": 357.82,
+      "H_min_m": 356.55,
+      "H_max_m": 359.04,
+      "terrain_diff_m": 2.49,
+      "width_m": 27,
+      "depth_m": 19,
+      "angle_deg_ccw_from_east": -0.007414698996299095,
+      "floors": 3,
+      "height_to_roof_m": 11.0,
+      "H_roof_m": 368.82,
+      "dwellings": 8,
+      "footprint_m2": 513,
+      "facade": "světlá omítka, dřevo, kámen",
+      "foundation": "stupňovaný sokl dle DMR",
+      "zone_id": "V-Z04",
+      "original_id": "V-B12",
+      "district": "Vrbovec",
+      "district_code": "V",
+      "footprint_EN_m": [
+        [
+          -680.0373534529558,
+          356.0098997467981
+        ],
+        [
+          -653.0373536667563,
+          356.0064056538484
+        ],
+        [
+          -653.0348948212105,
+          375.00640552707915
+        ],
+        [
+          -680.0348946099429,
+          375.0098996244606
+        ],
+        [
+          -680.0373534529558,
+          356.0098997467981
+        ]
+      ],
+      "visual_asset_id": "V-B12",
+      "asset_state": "planned"
+    },
+    {
+      "id": "V-B13",
+      "name": "Rodinná terasa C",
+      "kind": "building",
+      "status": "návrh, pouze virtuální",
+      "type": "terrace",
+      "east_m": -779.543629151286,
+      "north_m": 307.52277636366216,
+      "lon": 18.01125165826844,
+      "lat": 49.89550151318551,
+      "H_base_m": 367.83,
+      "H_min_m": 366.77,
+      "H_max_m": 368.71,
+      "terrain_diff_m": 1.94,
+      "width_m": 24,
+      "depth_m": 16,
+      "angle_deg_ccw_from_east": -0.007414637800886257,
+      "floors": 2,
+      "height_to_roof_m": 7.8,
+      "H_roof_m": 375.63,
+      "dwellings": 4,
+      "footprint_m2": 384,
+      "facade": "dřevo a minerální omítka",
+      "foundation": "stupňovaný sokl dle DMR",
+      "zone_id": "V-Z04",
+      "original_id": "V-B13",
+      "district": "Vrbovec",
+      "district_code": "V",
+      "footprint_EN_m": [
+        [
+          -791.5446643478591,
+          299.52432932703454
+        ],
+        [
+          -767.5446645428065,
+          299.52122349473973
+        ],
+        [
+          -767.5425939532748,
+          315.52122340047333
+        ],
+        [
+          -791.5425937603727,
+          315.52432923319645
+        ],
+        [
+          -791.5446643478591,
+          299.52432932703454
+        ]
+      ],
+      "visual_asset_id": "V-B13",
+      "asset_state": "planned"
+    },
+    {
+      "id": "V-B14",
+      "name": "Rodinná terasa D",
+      "kind": "building",
+      "status": "návrh, pouze virtuální",
+      "type": "terrace",
+      "east_m": -740.5440177022548,
+      "north_m": 304.51772939801435,
+      "lon": 18.01179444827585,
+      "lat": 49.89547454546589,
+      "H_base_m": 365.06,
+      "H_min_m": 364.24,
+      "H_max_m": 365.87,
+      "terrain_diff_m": 1.63,
+      "width_m": 22,
+      "depth_m": 16,
+      "angle_deg_ccw_from_east": -0.0074146505606728945,
+      "floors": 2,
+      "height_to_roof_m": 7.8,
+      "H_roof_m": 372.86,
+      "dwellings": 4,
+      "footprint_m2": 352,
+      "facade": "dřevo a minerální omítka",
+      "foundation": "stupňovaný sokl dle DMR",
+      "zone_id": "V-Z04",
+      "original_id": "V-B14",
+      "district": "Vrbovec",
+      "district_code": "V",
+      "footprint_EN_m": [
+        [
+          -751.5450529072106,
+          296.5191529565374
+        ],
+        [
+          -729.5450530868387,
+          296.51630593821653
+        ],
+        [
+          -729.5429824952938,
+          312.51630583890585
+        ],
+        [
+          -751.5429823180075,
+          312.51915285778927
+        ],
+        [
+          -751.5450529072106,
+          296.5191529565374
+        ]
+      ],
+      "visual_asset_id": "V-B14",
+      "asset_state": "planned"
+    },
+    {
+      "id": "V-B15",
+      "name": "Rodinná terasa E",
+      "kind": "building",
+      "status": "návrh, pouze virtuální",
+      "type": "terrace",
+      "east_m": -701.5451827255873,
+      "north_m": 295.512682461325,
+      "lon": 18.012337237755823,
+      "lat": 49.89539363149191,
+      "H_base_m": 363.01,
+      "H_min_m": 361.99,
+      "H_max_m": 364.04,
+      "terrain_diff_m": 2.06,
+      "width_m": 24,
+      "depth_m": 16,
+      "angle_deg_ccw_from_east": -0.007414662691500519,
+      "floors": 2,
+      "height_to_roof_m": 7.8,
+      "H_roof_m": 370.81,
+      "dwellings": 4,
+      "footprint_m2": 384,
+      "facade": "dřevo a minerální omítka",
+      "foundation": "stupňovaný sokl dle DMR",
+      "zone_id": "V-Z04",
+      "original_id": "V-B15",
+      "district": "Vrbovec",
+      "district_code": "V",
+      "footprint_EN_m": [
+        [
+          -713.5462179232421,
+          287.51423543183324
+        ],
+        [
+          -689.5462181195444,
+          287.5111295877615
+        ],
+        [
+          -689.5441475270792,
+          303.5111294852009
+        ],
+        [
+          -713.5441473331199,
+          303.51423533071403
+        ],
+        [
+          -713.5462179232421,
+          287.51423543183324
+        ]
+      ],
+      "visual_asset_id": "V-B15",
+      "asset_state": "planned"
+    },
+    {
+      "id": "V-B16",
+      "name": "Rodinná terasa F",
+      "kind": "building",
+      "status": "návrh, pouze virtuální",
+      "type": "terrace",
+      "east_m": -788.549582006885,
+      "north_m": 261.5239413216104,
+      "lon": 18.01112641005792,
+      "lat": 49.895087943390834,
+      "H_base_m": 368.75,
+      "H_min_m": 367.91,
+      "H_max_m": 369.56,
+      "terrain_diff_m": 1.64,
+      "width_m": 24,
+      "depth_m": 16,
+      "angle_deg_ccw_from_east": -0.00741460842330587,
+      "floors": 2,
+      "height_to_roof_m": 7.8,
+      "H_roof_m": 376.55,
+      "dwellings": 4,
+      "footprint_m2": 384,
+      "facade": "dřevo a minerální omítka",
+      "foundation": "stupňovaný sokl dle DMR",
+      "zone_id": "V-Z04",
+      "original_id": "V-B16",
+      "district": "Vrbovec",
+      "district_code": "V",
+      "footprint_EN_m": [
+        [
+          -800.5506171964033,
+          253.52549427931743
+        ],
+        [
+          -776.5506173949789,
+          253.52238845582693
+        ],
+        [
+          -776.5485468146484,
+          269.5223883616285
+        ],
+        [
+          -800.5485466179526,
+          269.5254941854533
+        ],
+        [
+          -800.5506171964033,
+          253.52549427931743
+        ]
+      ],
+      "visual_asset_id": "V-B16",
+      "asset_state": "planned"
+    },
+    {
+      "id": "V-B17",
+      "name": "Rodinná terasa G",
+      "kind": "building",
+      "status": "návrh, pouze virtuální",
+      "type": "terrace",
+      "east_m": -745.5506176526087,
+      "north_m": 253.51837675925879,
+      "lon": 18.011724866357845,
+      "lat": 49.895016023498734,
+      "H_base_m": 365.88,
+      "H_min_m": 365.25,
+      "H_max_m": 366.72,
+      "terrain_diff_m": 1.47,
+      "width_m": 24,
+      "depth_m": 16,
+      "angle_deg_ccw_from_east": -0.007414620343581167,
+      "floors": 2,
+      "height_to_roof_m": 7.8,
+      "H_roof_m": 373.68,
+      "dwellings": 4,
+      "footprint_m2": 384,
+      "facade": "dřevo a minerální omítka",
+      "foundation": "stupňovaný sokl dle DMR",
+      "zone_id": "V-Z04",
+      "original_id": "V-B17",
+      "district": "Vrbovec",
+      "district_code": "V",
+      "footprint_EN_m": [
+        [
+          -757.5516528421927,
+          245.51992972359005
+        ],
+        [
+          -733.5516530428415,
+          245.51682389251224
+        ],
+        [
+          -733.5495824614183,
+          261.51682379460243
+        ],
+        [
+          -757.5495822630135,
+          261.5199296263993
+        ],
+        [
+          -757.5516528421927,
+          245.51992972359005
+        ]
+      ],
+      "visual_asset_id": "V-B17",
+      "asset_state": "planned"
+    },
+    {
+      "id": "V-B18",
+      "name": "Rodinná terasa H",
+      "kind": "building",
+      "status": "návrh, pouze virtuální",
+      "type": "terrace",
+      "east_m": -706.5502297416002,
+      "north_m": 256.51332975793576,
+      "lon": 18.012267650500693,
+      "lat": 49.895042997279134,
+      "H_base_m": 363.55,
+      "H_min_m": 362.86,
+      "H_max_m": 364.42,
+      "terrain_diff_m": 1.56,
+      "width_m": 22,
+      "depth_m": 16,
+      "angle_deg_ccw_from_east": -0.007414653734799766,
+      "floors": 2,
+      "height_to_roof_m": 7.8,
+      "H_roof_m": 371.35,
+      "dwellings": 4,
+      "footprint_m2": 352,
+      "facade": "dřevo a minerální omítka",
+      "foundation": "stupňovaný sokl dle DMR",
+      "zone_id": "V-Z04",
+      "original_id": "V-B18",
+      "district": "Vrbovec",
+      "district_code": "V",
+      "footprint_EN_m": [
+        [
+          -717.5512649413967,
+          248.5147533179659
+        ],
+        [
+          -695.5512651239708,
+          248.5119062990302
+        ],
+        [
+          -695.5491945406574,
+          264.5119061970014
+        ],
+        [
+          -717.5491943590872,
+          264.51475321894276
+        ],
+        [
+          -717.5512649413967,
+          248.5147533179659
+        ]
+      ],
+      "visual_asset_id": "V-B18",
+      "asset_state": "planned"
+    },
+    {
+      "id": "V-B19",
+      "name": "Dům u lesa A",
+      "kind": "building",
+      "status": "návrh, pouze virtuální",
+      "type": "apartment",
+      "east_m": -631.5308184700959,
+      "north_m": 406.50362297494655,
+      "lon": 18.01331149210325,
+      "lat": 49.896391586602235,
+      "H_base_m": 353.7,
+      "H_min_m": 352.59,
+      "H_max_m": 355.01,
+      "terrain_diff_m": 2.42,
+      "width_m": 26,
+      "depth_m": 18,
+      "angle_deg_ccw_from_east": -0.0074147315652373785,
+      "floors": 3,
+      "height_to_roof_m": 10.5,
+      "H_roof_m": 364.2,
+      "dwellings": 6,
+      "footprint_m2": 468,
+      "facade": "světlá omítka, dřevo, kámen",
+      "foundation": "stupňovaný sokl dle DMR",
+      "zone_id": "V-Z04",
+      "original_id": "V-B19",
+      "district": "Vrbovec",
+      "district_code": "V",
+      "footprint_EN_m": [
+        [
+          -644.5319830915275,
+          397.50530538254577
+        ],
+        [
+          -618.5319832928711,
+          397.501940688393
+        ],
+        [
+          -618.5296538486224,
+          415.50194056484054
+        ],
+        [
+          -644.5296536483314,
+          415.5053052629457
+        ],
+        [
+          -644.5319830915275,
+          397.50530538254577
+        ]
+      ],
+      "visual_asset_id": "V-B19",
+      "asset_state": "planned"
+    },
+    {
+      "id": "V-B20",
+      "name": "Dům u lesa B",
+      "kind": "building",
+      "status": "návrh, pouze virtuální",
+      "type": "apartment",
+      "east_m": -673.5304299060706,
+      "north_m": 409.5090582267613,
+      "lon": 18.012726938812133,
+      "lat": 49.896418561541395,
+      "H_base_m": 355.92,
+      "H_min_m": 354.5,
+      "H_max_m": 357.13,
+      "terrain_diff_m": 2.63,
+      "width_m": 26,
+      "depth_m": 18,
+      "angle_deg_ccw_from_east": -0.0074147032425509185,
+      "floors": 3,
+      "height_to_roof_m": 10.5,
+      "H_roof_m": 366.42,
+      "dwellings": 6,
+      "footprint_m2": 468,
+      "facade": "světlá omítka, dřevo, kámen",
+      "foundation": "stupňovaný sokl dle DMR",
+      "zone_id": "V-Z04",
+      "original_id": "V-B20",
+      "district": "Vrbovec",
+      "district_code": "V",
+      "footprint_EN_m": [
+        [
+          -686.5315945258959,
+          400.510740628218
+        ],
+        [
+          -660.5315947267292,
+          400.50737594227627
+        ],
+        [
+          -660.5292652852954,
+          418.50737582306124
+        ],
+        [
+          -686.5292650864491,
+          418.5107405134399
+        ],
+        [
+          -686.5315945258959,
+          400.510740628218
+        ]
+      ],
+      "visual_asset_id": "V-B20",
+      "asset_state": "planned"
+    },
+    {
+      "id": "V-B21",
+      "name": "Dům u lesa C",
+      "kind": "building",
+      "status": "návrh, pouze virtuální",
+      "type": "apartment",
+      "east_m": -710.53185316663,
+      "north_m": 398.5138465012079,
+      "lon": 18.0122119751525,
+      "lat": 49.89631966502768,
+      "H_base_m": 359.17,
+      "H_min_m": 357.68,
+      "H_max_m": 360.57,
+      "terrain_diff_m": 2.89,
+      "width_m": 24,
+      "depth_m": 16,
+      "angle_deg_ccw_from_east": -0.0074146925476528324,
+      "floors": 3,
+      "height_to_roof_m": 10.5,
+      "H_roof_m": 369.67,
+      "dwellings": 6,
+      "footprint_m2": 384,
+      "facade": "světlá omítka, dřevo, kámen",
+      "foundation": "stupňovaný sokl dle DMR",
+      "zone_id": "V-Z04",
+      "original_id": "V-B21",
+      "district": "Vrbovec",
+      "district_code": "V",
+      "footprint_EN_m": [
+        [
+          -722.5328883776116,
+          390.5153994799549
+        ],
+        [
+          -698.5328885634092,
+          390.5122936225077
+        ],
+        [
+          -698.5308179540071,
+          406.51229352080753
+        ],
+        [
+          -722.5308177685052,
+          406.51539938058244
+        ],
+        [
+          -722.5328883776116,
+          390.5153994799549
+        ]
+      ],
+      "visual_asset_id": "V-B21",
+      "asset_state": "planned"
+    },
+    {
+      "id": "V-B22",
+      "name": "Ambulance a sousedská péče",
+      "kind": "building",
+      "status": "návrh, pouze virtuální",
+      "type": "civic",
+      "east_m": -605.5169713538158,
+      "north_m": 513.5002575367697,
+      "lon": 18.013673383716853,
+      "lat": 49.897353579196476,
+      "H_base_m": 343.28,
+      "H_min_m": 342.23,
+      "H_max_m": 344.62,
+      "terrain_diff_m": 2.39,
+      "width_m": 22,
+      "depth_m": 16,
+      "angle_deg_ccw_from_east": -0.0074147794851877405,
+      "floors": 2,
+      "height_to_roof_m": 8.0,
+      "H_roof_m": 351.28,
+      "dwellings": 0,
+      "footprint_m2": 352,
+      "facade": "kámen, dřevo, světlá omítka",
+      "foundation": "stupňovaný sokl dle DMR",
+      "zone_id": "V-Z01",
+      "original_id": "V-B22",
+      "district": "Vrbovec",
+      "district_code": "V",
+      "footprint_EN_m": [
+        [
+          -616.5180065906297,
+          505.5016811255513
+        ],
+        [
+          -594.5180067526603,
+          505.4988340578453
+        ],
+        [
+          -594.5159361148758,
+          521.498833946729
+        ],
+        [
+          -616.515935954871,
+          521.5016810152672
+        ],
+        [
+          -616.5180065906297,
+          505.5016811255513
+        ]
+      ],
+      "visual_asset_id": "V-B22",
+      "asset_state": "planned"
+    },
+    {
+      "id": "L-B01",
+      "name": "Radnice a komunitní fórum",
+      "kind": "building",
+      "status": "návrh",
+      "type": "civic",
+      "east_m": -282.0,
+      "north_m": 25.0,
+      "lon": 18.018176519147495,
+      "lat": 49.892961899160575,
+      "H_base_m": 346.26,
+      "H_min_m": 345.45,
+      "H_max_m": 347.07,
+      "terrain_diff_m": 1.62,
+      "width_m": 30,
+      "depth_m": 22,
+      "angle_deg_ccw_from_east": 0.0,
+      "floors": 3,
+      "height_to_roof_m": 12.0,
+      "H_roof_m": 358.26,
+      "dwellings": 0,
+      "footprint_m2": 660,
+      "facade": "dřevěné lamely, světlý kámen, sklo",
+      "foundation": "stupňovaný sokl / nosná konstrukce",
+      "original_id": "L-B01",
+      "district": "Lipovice",
+      "district_code": "L",
+      "footprint_EN_m": [
+        [
+          -297.0,
+          14.0
+        ],
+        [
+          -267.0,
+          14.0
+        ],
+        [
+          -267.0,
+          36.0
+        ],
+        [
+          -297.0,
+          36.0
+        ],
+        [
+          -297.0,
+          14.0
+        ]
+      ],
+      "visual_asset_id": "L-B01",
+      "asset_state": "planned"
+    },
+    {
+      "id": "L-B02",
+      "name": "PaleoLipovice – muzeum a časový portál",
+      "kind": "building",
+      "status": "návrh",
+      "type": "museum",
+      "east_m": -281.0,
+      "north_m": -68.0,
+      "lon": 18.01819050366512,
+      "lat": 49.89212577165566,
+      "H_base_m": 345.84,
+      "H_min_m": 345.05,
+      "H_max_m": 346.72,
+      "terrain_diff_m": 1.67,
+      "width_m": 38,
+      "depth_m": 27,
+      "angle_deg_ccw_from_east": 0.0,
+      "floors": 2,
+      "height_to_roof_m": 10.5,
+      "H_roof_m": 356.34,
+      "dwellings": 0,
+      "footprint_m2": 1026,
+      "facade": "kámen, sklo, dřevo, zelená střecha",
+      "foundation": "stupňovaný sokl / nosná konstrukce",
+      "original_id": "L-B02",
+      "district": "Lipovice",
+      "district_code": "L",
+      "footprint_EN_m": [
+        [
+          -300.0,
+          -81.5
+        ],
+        [
+          -262.0,
+          -81.5
+        ],
+        [
+          -262.0,
+          -54.5
+        ],
+        [
+          -300.0,
+          -54.5
+        ],
+        [
+          -300.0,
+          -81.5
+        ]
+      ],
+      "visual_asset_id": "L-B02",
+      "asset_state": "planned"
+    },
+    {
+      "id": "L-B03",
+      "name": "Knihovna / kulturní centrum",
+      "kind": "building",
+      "status": "návrh",
+      "type": "civic",
+      "east_m": -282.0,
+      "north_m": 79.0,
+      "lon": 18.018176479775686,
+      "lat": 49.8934473927679,
+      "H_base_m": 345.1,
+      "H_min_m": 343.63,
+      "H_max_m": 346.42,
+      "terrain_diff_m": 2.8,
+      "width_m": 35,
+      "depth_m": 24,
+      "angle_deg_ccw_from_east": -2.999999999999967,
+      "floors": 3,
+      "height_to_roof_m": 12.0,
+      "H_roof_m": 357.1,
+      "dwellings": 0,
+      "footprint_m2": 840,
+      "facade": "dřevěné lamely, světlý kámen, sklo",
+      "foundation": "stupňovaný sokl / nosná konstrukce",
+      "original_id": "L-B03",
+      "district": "Lipovice",
+      "district_code": "L",
+      "footprint_EN_m": [
+        [
+          -300.1040483331204,
+          67.93232481719663
+        ],
+        [
+          -265.15201461671023,
+          66.10056634869359
+        ],
+        [
+          -263.8959516668796,
+          90.06767518280337
+        ],
+        [
+          -298.84798538328977,
+          91.89943365130641
+        ],
+        [
+          -300.1040483331204,
+          67.93232481719663
+        ]
+      ],
+      "visual_asset_id": "L-B03",
+      "asset_state": "planned"
+    },
+    {
+      "id": "L-B04",
+      "name": "Zdravotní a komunitní služby",
+      "kind": "building",
+      "status": "návrh",
+      "type": "civic",
+      "east_m": -408.0,
+      "north_m": 125.0,
+      "lon": 18.016422877538563,
+      "lat": 49.893860888756564,
+      "H_base_m": 353.27,
+      "H_min_m": 350.73,
+      "H_max_m": 355.18,
+      "terrain_diff_m": 4.45,
+      "width_m": 28,
+      "depth_m": 21,
+      "angle_deg_ccw_from_east": 0.0,
+      "floors": 2,
+      "height_to_roof_m": 9.0,
+      "H_roof_m": 362.27,
+      "dwellings": 0,
+      "footprint_m2": 588,
+      "facade": "dřevěné lamely, světlý kámen, sklo",
+      "foundation": "stupňovaný sokl / nosná konstrukce",
+      "original_id": "L-B04",
+      "district": "Lipovice",
+      "district_code": "L",
+      "footprint_EN_m": [
+        [
+          -422.0,
+          114.5
+        ],
+        [
+          -394.0,
+          114.5
+        ],
+        [
+          -394.0,
+          135.5
+        ],
+        [
+          -422.0,
+          135.5
+        ],
+        [
+          -422.0,
+          114.5
+        ]
+      ],
+      "visual_asset_id": "L-B04",
+      "asset_state": "planned"
+    },
+    {
+      "id": "L-B05",
+      "name": "Městský dům – služby a bydlení",
+      "kind": "building",
+      "status": "návrh",
+      "type": "mixed",
+      "east_m": -177.0,
+      "north_m": 84.0,
+      "lon": 18.0196377722505,
+      "lat": 49.893492386127065,
+      "H_base_m": 343.94,
+      "H_min_m": 341.59,
+      "H_max_m": 345.16,
+      "terrain_diff_m": 3.57,
+      "width_m": 28,
+      "depth_m": 18,
+      "angle_deg_ccw_from_east": -5.0000000000000435,
+      "floors": 4,
+      "height_to_roof_m": 14.2,
+      "H_roof_m": 358.14,
+      "dwellings": 14,
+      "footprint_m2": 504,
+      "facade": "omítka, kámen, dřevo",
+      "foundation": "stupňovaný sokl / nosná konstrukce",
+      "original_id": "L-B05",
+      "district": "Lipovice",
+      "district_code": "L",
+      "footprint_EN_m": [
+        [
+          -191.73112745801336,
+          76.25442811564152
+        ],
+        [
+          -163.83767591144448,
+          73.81406731870707
+        ],
+        [
+          -162.26887254198664,
+          91.74557188435848
+        ],
+        [
+          -190.16232408855552,
+          94.18593268129293
+        ],
+        [
+          -191.73112745801336,
+          76.25442811564152
+        ]
+      ],
+      "visual_asset_id": "L-B05",
+      "asset_state": "planned"
+    },
+    {
+      "id": "L-B06",
+      "name": "Městský dům – bydlení",
+      "kind": "building",
+      "status": "návrh",
+      "type": "apartment",
+      "east_m": -137.0,
+      "north_m": 78.0,
+      "lon": 18.020194458612696,
+      "lat": 49.89343845288463,
+      "H_base_m": 346.57,
+      "H_min_m": 345.34,
+      "H_max_m": 347.5,
+      "terrain_diff_m": 2.16,
+      "width_m": 20,
+      "depth_m": 19,
+      "angle_deg_ccw_from_east": 0.0,
+      "floors": 3,
+      "height_to_roof_m": 11.3,
+      "H_roof_m": 357.87,
+      "dwellings": 9,
+      "footprint_m2": 380,
+      "facade": "světlá minerální omítka, dřevo, kámen",
+      "foundation": "stupňovaný sokl / nosná konstrukce",
+      "original_id": "L-B06",
+      "district": "Lipovice",
+      "district_code": "L",
+      "footprint_EN_m": [
+        [
+          -147.0,
+          68.5
+        ],
+        [
+          -127.0,
+          68.5
+        ],
+        [
+          -127.0,
+          87.5
+        ],
+        [
+          -147.0,
+          87.5
+        ],
+        [
+          -147.0,
+          68.5
+        ]
+      ],
+      "visual_asset_id": "L-B06",
+      "asset_state": "planned"
+    },
+    {
+      "id": "L-B07",
+      "name": "Dům Terasa A",
+      "kind": "building",
+      "status": "návrh",
+      "type": "apartment",
+      "east_m": -177.0,
+      "north_m": 44.0,
+      "lon": 18.019637790555855,
+      "lat": 49.89313276123912,
+      "H_base_m": 345.96,
+      "H_min_m": 344.71,
+      "H_max_m": 346.75,
+      "terrain_diff_m": 2.04,
+      "width_m": 28,
+      "depth_m": 19,
+      "angle_deg_ccw_from_east": 0.0,
+      "floors": 4,
+      "height_to_roof_m": 14.2,
+      "H_roof_m": 360.15999999999997,
+      "dwellings": 14,
+      "footprint_m2": 532,
+      "facade": "světlá minerální omítka, dřevo, kámen",
+      "foundation": "stupňovaný sokl / nosná konstrukce",
+      "original_id": "L-B07",
+      "district": "Lipovice",
+      "district_code": "L",
+      "footprint_EN_m": [
+        [
+          -191.0,
+          34.5
+        ],
+        [
+          -163.0,
+          34.5
+        ],
+        [
+          -163.0,
+          53.5
+        ],
+        [
+          -191.0,
+          53.5
+        ],
+        [
+          -191.0,
+          34.5
+        ]
+      ],
+      "visual_asset_id": "L-B07",
+      "asset_state": "planned"
+    },
+    {
+      "id": "L-B08",
+      "name": "Dům Terasa B",
+      "kind": "building",
+      "status": "návrh",
+      "type": "apartment",
+      "east_m": -138.0,
+      "north_m": 35.0,
+      "lon": 18.02018055686461,
+      "lat": 49.89305185589579,
+      "H_base_m": 348.0,
+      "H_min_m": 347.18,
+      "H_max_m": 348.9,
+      "terrain_diff_m": 1.72,
+      "width_m": 19,
+      "depth_m": 16,
+      "angle_deg_ccw_from_east": 0.0,
+      "floors": 3,
+      "height_to_roof_m": 11.0,
+      "H_roof_m": 359.0,
+      "dwellings": 8,
+      "footprint_m2": 304,
+      "facade": "světlá minerální omítka, dřevo, kámen",
+      "foundation": "stupňovaný sokl / nosná konstrukce",
+      "original_id": "L-B08",
+      "district": "Lipovice",
+      "district_code": "L",
+      "footprint_EN_m": [
+        [
+          -147.5,
+          27.0
+        ],
+        [
+          -128.5,
+          27.0
+        ],
+        [
+          -128.5,
+          43.0
+        ],
+        [
+          -147.5,
+          43.0
+        ],
+        [
+          -147.5,
+          27.0
+        ]
+      ],
+      "visual_asset_id": "L-B08",
+      "asset_state": "planned"
+    },
+    {
+      "id": "L-B09",
+      "name": "Dům Terasa C",
+      "kind": "building",
+      "status": "návrh",
+      "type": "mixed",
+      "east_m": -169.0,
+      "north_m": -5.0,
+      "lon": 18.019749147985962,
+      "lat": 49.89269222303244,
+      "H_base_m": 347.44,
+      "H_min_m": 346.66,
+      "H_max_m": 348.09,
+      "terrain_diff_m": 1.43,
+      "width_m": 24,
+      "depth_m": 16,
+      "angle_deg_ccw_from_east": 0.0,
+      "floors": 3,
+      "height_to_roof_m": 11.5,
+      "H_roof_m": 358.94,
+      "dwellings": 9,
+      "footprint_m2": 384,
+      "facade": "omítka, kámen, dřevo",
+      "foundation": "nízký sokl",
+      "original_id": "L-B09",
+      "district": "Lipovice",
+      "district_code": "L",
+      "footprint_EN_m": [
+        [
+          -181.0,
+          -13.0
+        ],
+        [
+          -157.0,
+          -13.0
+        ],
+        [
+          -157.0,
+          3.0
+        ],
+        [
+          -181.0,
+          3.0
+        ],
+        [
+          -181.0,
+          -13.0
+        ]
+      ],
+      "visual_asset_id": "L-B09",
+      "asset_state": "planned"
+    },
+    {
+      "id": "L-B10",
+      "name": "Dům Zahrady A",
+      "kind": "building",
+      "status": "návrh",
+      "type": "apartment",
+      "east_m": -366.0,
+      "north_m": 24.0,
+      "lon": 18.01700749601324,
+      "lat": 49.89295286308024,
+      "H_base_m": 352.58,
+      "H_min_m": 351.1,
+      "H_max_m": 354.3,
+      "terrain_diff_m": 3.19,
+      "width_m": 28,
+      "depth_m": 19,
+      "angle_deg_ccw_from_east": 0.0,
+      "floors": 4,
+      "height_to_roof_m": 14.2,
+      "H_roof_m": 366.78,
+      "dwellings": 14,
+      "footprint_m2": 532,
+      "facade": "světlá minerální omítka, dřevo, kámen",
+      "foundation": "stupňovaný sokl / nosná konstrukce",
+      "original_id": "L-B10",
+      "district": "Lipovice",
+      "district_code": "L",
+      "footprint_EN_m": [
+        [
+          -380.0,
+          14.5
+        ],
+        [
+          -352.0,
+          14.5
+        ],
+        [
+          -352.0,
+          33.5
+        ],
+        [
+          -380.0,
+          33.5
+        ],
+        [
+          -380.0,
+          14.5
+        ]
+      ],
+      "visual_asset_id": "L-B10",
+      "asset_state": "planned"
+    },
+    {
+      "id": "L-B11",
+      "name": "Dům Zahrady B",
+      "kind": "building",
+      "status": "návrh",
+      "type": "apartment",
+      "east_m": -411.0,
+      "north_m": 23.0,
+      "lon": 18.016381234292904,
+      "lat": 49.8929438432573,
+      "H_base_m": 357.35,
+      "H_min_m": 355.68,
+      "H_max_m": 358.66,
+      "terrain_diff_m": 2.98,
+      "width_m": 28,
+      "depth_m": 20,
+      "angle_deg_ccw_from_east": 0.0,
+      "floors": 4,
+      "height_to_roof_m": 14.2,
+      "H_roof_m": 371.55,
+      "dwellings": 14,
+      "footprint_m2": 560,
+      "facade": "světlá minerální omítka, dřevo, kámen",
+      "foundation": "stupňovaný sokl / nosná konstrukce",
+      "original_id": "L-B11",
+      "district": "Lipovice",
+      "district_code": "L",
+      "footprint_EN_m": [
+        [
+          -425.0,
+          13.0
+        ],
+        [
+          -397.0,
+          13.0
+        ],
+        [
+          -397.0,
+          33.0
+        ],
+        [
+          -425.0,
+          33.0
+        ],
+        [
+          -425.0,
+          13.0
+        ]
+      ],
+      "visual_asset_id": "L-B11",
+      "asset_state": "planned"
+    },
+    {
+      "id": "L-B12",
+      "name": "Dům Zahrady C",
+      "kind": "building",
+      "status": "návrh",
+      "type": "apartment",
+      "east_m": -366.0,
+      "north_m": -29.0,
+      "lon": 18.017007546165274,
+      "lat": 49.89247636005534,
+      "H_base_m": 352.44,
+      "H_min_m": 350.48,
+      "H_max_m": 354.57,
+      "terrain_diff_m": 4.09,
+      "width_m": 28,
+      "depth_m": 21,
+      "angle_deg_ccw_from_east": 0.0,
+      "floors": 3,
+      "height_to_roof_m": 11.3,
+      "H_roof_m": 363.74,
+      "dwellings": 12,
+      "footprint_m2": 588,
+      "facade": "světlá minerální omítka, dřevo, kámen",
+      "foundation": "stupňovaný sokl / nosná konstrukce",
+      "original_id": "L-B12",
+      "district": "Lipovice",
+      "district_code": "L",
+      "footprint_EN_m": [
+        [
+          -380.0,
+          -39.5
+        ],
+        [
+          -352.0,
+          -39.5
+        ],
+        [
+          -352.0,
+          -18.5
+        ],
+        [
+          -380.0,
+          -18.5
+        ],
+        [
+          -380.0,
+          -39.5
+        ]
+      ],
+      "visual_asset_id": "L-B12",
+      "asset_state": "planned"
+    },
+    {
+      "id": "L-B13",
+      "name": "Dům Zahrady D",
+      "kind": "building",
+      "status": "návrh",
+      "type": "apartment",
+      "east_m": -411.0,
+      "north_m": -29.0,
+      "lon": 18.01638128954855,
+      "lat": 49.8924763308555,
+      "H_base_m": 357.49,
+      "H_min_m": 355.54,
+      "H_max_m": 358.99,
+      "terrain_diff_m": 3.45,
+      "width_m": 28,
+      "depth_m": 21,
+      "angle_deg_ccw_from_east": 0.0,
+      "floors": 3,
+      "height_to_roof_m": 11.3,
+      "H_roof_m": 368.79,
+      "dwellings": 12,
+      "footprint_m2": 588,
+      "facade": "světlá minerální omítka, dřevo, kámen",
+      "foundation": "stupňovaný sokl / nosná konstrukce",
+      "original_id": "L-B13",
+      "district": "Lipovice",
+      "district_code": "L",
+      "footprint_EN_m": [
+        [
+          -425.0,
+          -39.5
+        ],
+        [
+          -397.0,
+          -39.5
+        ],
+        [
+          -397.0,
+          -18.5
+        ],
+        [
+          -425.0,
+          -18.5
+        ],
+        [
+          -425.0,
+          -39.5
+        ]
+      ],
+      "visual_asset_id": "L-B13",
+      "asset_state": "planned"
+    },
+    {
+      "id": "L-B14",
+      "name": "Dům Zahrady E",
+      "kind": "building",
+      "status": "návrh",
+      "type": "apartment",
+      "east_m": -370.0,
+      "north_m": -77.0,
+      "lon": 18.016951924826476,
+      "lat": 49.89204480765346,
+      "H_base_m": 350.16,
+      "H_min_m": 348.11,
+      "H_max_m": 352.41,
+      "terrain_diff_m": 4.3,
+      "width_m": 28,
+      "depth_m": 21,
+      "angle_deg_ccw_from_east": 0.0,
+      "floors": 3,
+      "height_to_roof_m": 11.3,
+      "H_roof_m": 361.46000000000004,
+      "dwellings": 12,
+      "footprint_m2": 588,
+      "facade": "světlá minerální omítka, dřevo, kámen",
+      "foundation": "stupňovaný sokl / nosná konstrukce",
+      "original_id": "L-B14",
+      "district": "Lipovice",
+      "district_code": "L",
+      "footprint_EN_m": [
+        [
+          -384.0,
+          -87.5
+        ],
+        [
+          -356.0,
+          -87.5
+        ],
+        [
+          -356.0,
+          -66.5
+        ],
+        [
+          -384.0,
+          -66.5
+        ],
+        [
+          -384.0,
+          -87.5
+        ]
+      ],
+      "visual_asset_id": "L-B14",
+      "asset_state": "planned"
+    },
+    {
+      "id": "L-B15",
+      "name": "Dům Zahrady F",
+      "kind": "building",
+      "status": "návrh",
+      "type": "apartment",
+      "east_m": -410.0,
+      "north_m": -77.0,
+      "lon": 18.016395257242195,
+      "lat": 49.89204478159813,
+      "H_base_m": 353.47,
+      "H_min_m": 351.37,
+      "H_max_m": 355.91,
+      "terrain_diff_m": 4.54,
+      "width_m": 28,
+      "depth_m": 20,
+      "angle_deg_ccw_from_east": 0.0,
+      "floors": 3,
+      "height_to_roof_m": 11.3,
+      "H_roof_m": 364.77000000000004,
+      "dwellings": 12,
+      "footprint_m2": 560,
+      "facade": "světlá minerální omítka, dřevo, kámen",
+      "foundation": "stupňovaný sokl / nosná konstrukce",
+      "original_id": "L-B15",
+      "district": "Lipovice",
+      "district_code": "L",
+      "footprint_EN_m": [
+        [
+          -424.0,
+          -87.0
+        ],
+        [
+          -396.0,
+          -87.0
+        ],
+        [
+          -396.0,
+          -67.0
+        ],
+        [
+          -424.0,
+          -67.0
+        ],
+        [
+          -424.0,
+          -87.0
+        ]
+      ],
+      "visual_asset_id": "L-B15",
+      "asset_state": "planned"
+    },
+    {
+      "id": "L-B16",
+      "name": "Mateřská škola / dětské centrum",
+      "kind": "building",
+      "status": "návrh",
+      "type": "civic",
+      "east_m": -370.0,
+      "north_m": 125.0,
+      "lon": 18.016951731589597,
+      "lat": 49.8938609134468,
+      "H_base_m": 349.61,
+      "H_min_m": 347.72,
+      "H_max_m": 351.34,
+      "terrain_diff_m": 3.62,
+      "width_m": 25,
+      "depth_m": 18,
+      "angle_deg_ccw_from_east": 0.0,
+      "floors": 2,
+      "height_to_roof_m": 8.5,
+      "H_roof_m": 358.11,
+      "dwellings": 0,
+      "footprint_m2": 450,
+      "facade": "dřevěné lamely, světlý kámen, sklo",
+      "foundation": "stupňovaný sokl / nosná konstrukce",
+      "original_id": "L-B16",
+      "district": "Lipovice",
+      "district_code": "L",
+      "footprint_EN_m": [
+        [
+          -382.5,
+          116.0
+        ],
+        [
+          -357.5,
+          116.0
+        ],
+        [
+          -357.5,
+          134.0
+        ],
+        [
+          -382.5,
+          134.0
+        ],
+        [
+          -382.5,
+          116.0
+        ]
+      ],
+      "visual_asset_id": "L-B16",
+      "asset_state": "planned"
+    },
+    {
+      "id": "L-B17",
+      "name": "Tržnice a kavárna – pavilon",
+      "kind": "building",
+      "status": "návrh",
+      "type": "market",
+      "east_m": -280.0,
+      "north_m": 158.0,
+      "lon": 18.01820425676889,
+      "lat": 49.89415765279923,
+      "H_base_m": 341.11,
+      "H_min_m": 339.56,
+      "H_max_m": 342.28,
+      "terrain_diff_m": 2.73,
+      "width_m": 29,
+      "depth_m": 19,
+      "angle_deg_ccw_from_east": 0.0,
+      "floors": 1,
+      "height_to_roof_m": 6.0,
+      "H_roof_m": 347.11,
+      "dwellings": 0,
+      "footprint_m2": 551,
+      "facade": "dřevo, skleněné výplně",
+      "foundation": "stupňovaný sokl / nosná konstrukce",
+      "original_id": "L-B17",
+      "district": "Lipovice",
+      "district_code": "L",
+      "footprint_EN_m": [
+        [
+          -294.5,
+          148.5
+        ],
+        [
+          -265.5,
+          148.5
+        ],
+        [
+          -265.5,
+          167.5
+        ],
+        [
+          -294.5,
+          167.5
+        ],
+        [
+          -294.5,
+          148.5
+        ]
+      ],
+      "visual_asset_id": "L-B17",
+      "asset_state": "planned"
+    },
+    {
+      "id": "L-B18",
+      "name": "Inovační ateliér / coworking",
+      "kind": "building",
+      "status": "návrh",
+      "type": "mixed",
+      "east_m": -175.0,
+      "north_m": 164.0,
+      "lon": 18.019665570264316,
+      "lat": 49.89421163642366,
+      "H_base_m": 338.55,
+      "H_min_m": 337.86,
+      "H_max_m": 340.1,
+      "terrain_diff_m": 2.24,
+      "width_m": 26,
+      "depth_m": 19,
+      "angle_deg_ccw_from_east": 0.0,
+      "floors": 3,
+      "height_to_roof_m": 11.5,
+      "H_roof_m": 350.05,
+      "dwellings": 4,
+      "footprint_m2": 494,
+      "facade": "omítka, kámen, dřevo",
+      "foundation": "stupňovaný sokl / nosná konstrukce",
+      "original_id": "L-B18",
+      "district": "Lipovice",
+      "district_code": "L",
+      "footprint_EN_m": [
+        [
+          -188.0,
+          154.5
+        ],
+        [
+          -162.0,
+          154.5
+        ],
+        [
+          -162.0,
+          173.5
+        ],
+        [
+          -188.0,
+          173.5
+        ],
+        [
+          -188.0,
+          154.5
+        ]
+      ],
+      "visual_asset_id": "L-B18",
+      "asset_state": "planned"
+    },
+    {
+      "id": "L-B19",
+      "name": "Tenisová hala",
+      "kind": "building",
+      "status": "návrh",
+      "type": "sports",
+      "east_m": -576.0,
+      "north_m": -73.0,
+      "lon": 18.01408508081824,
+      "lat": 49.89208060740751,
+      "H_base_m": 361.72,
+      "H_min_m": 360.43,
+      "H_max_m": 363.14,
+      "terrain_diff_m": 2.71,
+      "width_m": 42,
+      "depth_m": 40,
+      "angle_deg_ccw_from_east": 0.0,
+      "floors": 1,
+      "height_to_roof_m": 11.0,
+      "H_roof_m": 372.72,
+      "dwellings": 0,
+      "footprint_m2": 1680,
+      "facade": "dřevo, prosvětlené fasádní panely, zelená nebo kovová střecha",
+      "foundation": "stupňovaný sokl / nosná konstrukce",
+      "original_id": "L-B19",
+      "district": "Lipovice",
+      "district_code": "L",
+      "footprint_EN_m": [
+        [
+          -597.0,
+          -93.0
+        ],
+        [
+          -555.0,
+          -93.0
+        ],
+        [
+          -555.0,
+          -53.0
+        ],
+        [
+          -597.0,
+          -53.0
+        ],
+        [
+          -597.0,
+          -93.0
+        ]
+      ],
+      "visual_asset_id": "L-B19",
+      "asset_state": "planned"
+    },
+    {
+      "id": "L-B20",
+      "name": "Menší ledová aréna",
+      "kind": "building",
+      "status": "návrh",
+      "type": "sports",
+      "east_m": -494.0,
+      "north_m": -48.0,
+      "lon": 18.015226218279583,
+      "lat": 49.89230544627745,
+      "H_base_m": 362.93,
+      "H_min_m": 361.41,
+      "H_max_m": 363.58,
+      "terrain_diff_m": 2.17,
+      "width_m": 42,
+      "depth_m": 68,
+      "angle_deg_ccw_from_east": 0.0,
+      "floors": 1,
+      "height_to_roof_m": 12.5,
+      "H_roof_m": 375.43,
+      "dwellings": 0,
+      "footprint_m2": 2856,
+      "facade": "dřevo, prosvětlené fasádní panely, zelená nebo kovová střecha",
+      "foundation": "stupňovaný sokl / nosná konstrukce",
+      "original_id": "L-B20",
+      "district": "Lipovice",
+      "district_code": "L",
+      "footprint_EN_m": [
+        [
+          -515.0,
+          -82.0
+        ],
+        [
+          -473.0,
+          -82.0
+        ],
+        [
+          -473.0,
+          -14.0
+        ],
+        [
+          -515.0,
+          -14.0
+        ],
+        [
+          -515.0,
+          -82.0
+        ]
+      ],
+      "visual_asset_id": "L-B20",
+      "asset_state": "planned"
+    },
+    {
+      "id": "L-B21",
+      "name": "Fitness a klubovna",
+      "kind": "building",
+      "status": "návrh",
+      "type": "sports",
+      "east_m": -493.0,
+      "north_m": 30.0,
+      "lon": 18.01524003562456,
+      "lat": 49.89300671570986,
+      "H_base_m": 360.55,
+      "H_min_m": 360.11,
+      "H_max_m": 361.23,
+      "terrain_diff_m": 1.13,
+      "width_m": 36,
+      "depth_m": 22,
+      "angle_deg_ccw_from_east": 0.0,
+      "floors": 2,
+      "height_to_roof_m": 10.0,
+      "H_roof_m": 370.55,
+      "dwellings": 0,
+      "footprint_m2": 792,
+      "facade": "dřevo, prosvětlené fasádní panely, zelená nebo kovová střecha",
+      "foundation": "nízký sokl",
+      "original_id": "L-B21",
+      "district": "Lipovice",
+      "district_code": "L",
+      "footprint_EN_m": [
+        [
+          -511.0,
+          19.0
+        ],
+        [
+          -475.0,
+          19.0
+        ],
+        [
+          -475.0,
+          41.0
+        ],
+        [
+          -511.0,
+          41.0
+        ],
+        [
+          -511.0,
+          19.0
+        ]
+      ],
+      "visual_asset_id": "L-B21",
+      "asset_state": "planned"
+    },
+    {
+      "id": "L-B22",
+      "name": "Šatny a servis hřiště",
+      "kind": "building",
+      "status": "návrh",
+      "type": "sports",
+      "east_m": -634.0,
+      "north_m": 84.0,
+      "lon": 18.013277654878415,
+      "lat": 49.89349207660249,
+      "H_base_m": 361.63,
+      "H_min_m": 360.77,
+      "H_max_m": 362.49,
+      "terrain_diff_m": 1.72,
+      "width_m": 28,
+      "depth_m": 14,
+      "angle_deg_ccw_from_east": 0.0,
+      "floors": 1,
+      "height_to_roof_m": 5.2,
+      "H_roof_m": 366.83,
+      "dwellings": 0,
+      "footprint_m2": 392,
+      "facade": "dřevo, prosvětlené fasádní panely, zelená nebo kovová střecha",
+      "foundation": "stupňovaný sokl / nosná konstrukce",
+      "original_id": "L-B22",
+      "district": "Lipovice",
+      "district_code": "L",
+      "footprint_EN_m": [
+        [
+          -648.0,
+          77.0
+        ],
+        [
+          -620.0,
+          77.0
+        ],
+        [
+          -620.0,
+          91.0
+        ],
+        [
+          -648.0,
+          91.0
+        ],
+        [
+          -648.0,
+          77.0
+        ]
+      ],
+      "visual_asset_id": "L-B22",
+      "asset_state": "planned"
+    },
+    {
+      "id": "P-B01",
+      "name": "Komunitní dům / knihovna",
+      "kind": "building",
+      "status": "návrh",
+      "type": "civic",
+      "east_m": 33.420447150908956,
+      "north_m": -764.1855329914979,
+      "lon": 18.02256614262642,
+      "lat": 49.885866690868106,
+      "H_base_m": 348.7,
+      "H_min_m": 347.34,
+      "H_max_m": 349.98,
+      "terrain_diff_m": 2.64,
+      "width_m": 28,
+      "depth_m": 18,
+      "angle_deg_ccw_from_east": -6.996249668249481,
+      "floors": 2,
+      "height_to_roof_m": 9.0,
+      "H_roof_m": 357.7,
+      "dwellings": 0,
+      "footprint_m2": 504,
+      "facade": "dřevěné lamely, světlý kámen, sklo",
+      "foundation": "stupňovaný sokl / nosná konstrukce",
+      "original_id": "B01",
+      "district": "Pohořelice",
+      "district_code": "P",
+      "footprint_EN_m": [
+        [
+          18.428449962612607,
+          -771.4132588659454
+        ],
+        [
+          46.21996557257506,
+          -774.8237813860675
+        ],
+        [
+          48.41244433786252,
+          -756.9578071143364
+        ],
+        [
+          20.620928731013553,
+          -753.5472845988857
+        ],
+        [
+          18.428449962612607,
+          -771.4132588659454
+        ]
+      ],
+      "visual_asset_id": "P-B01",
+      "asset_state": "planned"
+    },
+    {
+      "id": "P-B02",
+      "name": "Kavárna a obchod",
+      "kind": "building",
+      "status": "návrh",
+      "type": "mixed",
+      "east_m": 71.4210362603838,
+      "north_m": -773.1830456564929,
+      "lon": 18.02309491587047,
+      "lat": 49.885785794199386,
+      "H_base_m": 346.55,
+      "H_min_m": 345.61,
+      "H_max_m": 347.58,
+      "terrain_diff_m": 1.97,
+      "width_m": 21,
+      "depth_m": 14,
+      "angle_deg_ccw_from_east": -6.996249630885235,
+      "floors": 2,
+      "height_to_roof_m": 8.5,
+      "H_roof_m": 355.05,
+      "dwellings": 2,
+      "footprint_m2": 294,
+      "facade": "omítka, kámen, dřevo",
+      "foundation": "stupňovaný sokl / nosná konstrukce",
+      "original_id": "B02",
+      "district": "Pohořelice",
+      "district_code": "P",
+      "footprint_EN_m": [
+        [
+          60.146587275512296,
+          -778.8519785999118
+        ],
+        [
+          80.99022398444716,
+          -781.4098704776809
+        ],
+        [
+          82.69548524390967,
+          -767.5141127103091
+        ],
+        [
+          61.851848536767896,
+          -764.9562208320043
+        ],
+        [
+          60.146587275512296,
+          -778.8519785999118
+        ]
+      ],
+      "visual_asset_id": "P-B02",
+      "asset_state": "planned"
+    },
+    {
+      "id": "P-B03",
+      "name": "Bytový dům A",
+      "kind": "building",
+      "status": "návrh",
+      "type": "apartment",
+      "east_m": 26.42509446429026,
+      "north_m": -835.1859909961847,
+      "lon": 18.022468798050916,
+      "lat": 49.88522835206394,
+      "H_base_m": 349.79,
+      "H_min_m": 349.35,
+      "H_max_m": 350.72,
+      "terrain_diff_m": 1.37,
+      "width_m": 26,
+      "depth_m": 17,
+      "angle_deg_ccw_from_east": 0.0037503008316268423,
+      "floors": 3,
+      "height_to_roof_m": 11.3,
+      "H_roof_m": 361.09000000000003,
+      "dwellings": 9,
+      "footprint_m2": 442,
+      "facade": "světlá minerální omítka, dřevo, kámen",
+      "foundation": "nízký sokl",
+      "original_id": "B03",
+      "district": "Pohořelice",
+      "district_code": "P",
+      "footprint_EN_m": [
+        [
+          13.425650820836099,
+          -843.686841889482
+        ],
+        [
+          39.42565084118524,
+          -843.6851400572656
+        ],
+        [
+          39.42453810582123,
+          -826.6851401015902
+        ],
+        [
+          13.424538088554737,
+          -826.6868419342647
+        ],
+        [
+          13.425650820836099,
+          -843.686841889482
+        ]
+      ],
+      "visual_asset_id": "P-B03",
+      "asset_state": "planned"
+    },
+    {
+      "id": "P-B04",
+      "name": "Bytový dům B",
+      "kind": "building",
+      "status": "návrh",
+      "type": "apartment",
+      "east_m": 69.42509449540525,
+      "north_m": -835.1831764163285,
+      "lon": 18.02306713143566,
+      "lat": 49.88522837392745,
+      "H_base_m": 348.58,
+      "H_min_m": 348.0,
+      "H_max_m": 349.18,
+      "terrain_diff_m": 1.17,
+      "width_m": 26,
+      "depth_m": 17,
+      "angle_deg_ccw_from_east": 0.003750342545859768,
+      "floors": 3,
+      "height_to_roof_m": 11.3,
+      "H_roof_m": 359.88,
+      "dwellings": 9,
+      "footprint_m2": 442,
+      "facade": "světlá minerální omítka, dřevo, kámen",
+      "foundation": "nízký sokl",
+      "original_id": "B04",
+      "district": "Pohořelice",
+      "district_code": "P",
+      "footprint_EN_m": [
+        [
+          56.42565085454675,
+          -843.6840273163691
+        ],
+        [
+          82.4256508738359,
+          -843.6823254710279
+        ],
+        [
+          82.42453813433157,
+          -826.6823255122154
+        ],
+        [
+          56.42453811721555,
+          -826.684027360826
+        ],
+        [
+          56.42565085454675,
+          -843.6840273163691
+        ]
+      ],
+      "visual_asset_id": "P-B04",
+      "asset_state": "planned"
+    },
+    {
+      "id": "P-B05",
+      "name": "Bytový dům C",
+      "kind": "building",
+      "status": "návrh",
+      "type": "apartment",
+      "east_m": 24.42745083619382,
+      "north_m": -871.1861218141182,
+      "lon": 18.02244099910677,
+      "lat": 49.88490468811048,
+      "H_base_m": 349.38,
+      "H_min_m": 348.97,
+      "H_max_m": 350.03,
+      "terrain_diff_m": 1.06,
+      "width_m": 25,
+      "depth_m": 15,
+      "angle_deg_ccw_from_east": 0.0037502930727051106,
+      "floors": 2,
+      "height_to_roof_m": 8.8,
+      "H_roof_m": 358.18,
+      "dwellings": 6,
+      "footprint_m2": 375,
+      "facade": "světlá minerální omítka, dřevo, kámen",
+      "foundation": "nízký sokl",
+      "original_id": "B05",
+      "district": "Pohořelice",
+      "district_code": "P",
+      "footprint_EN_m": [
+        [
+          11.927941733652043,
+          -878.686939980554
+        ],
+        [
+          36.927941759323616,
+          -878.6853036085226
+        ],
+        [
+          36.926959937108805,
+          -863.6853036452324
+        ],
+        [
+          11.926959914213473,
+          -863.6869400201945
+        ],
+        [
+          11.927941733652043,
+          -878.686939980554
+        ]
+      ],
+      "visual_asset_id": "P-B05",
+      "asset_state": "planned"
+    },
+    {
+      "id": "P-B06",
+      "name": "Bytový dům D",
+      "kind": "building",
+      "status": "návrh",
+      "type": "apartment",
+      "east_m": 67.4274508781332,
+      "north_m": -871.1833072409239,
+      "lon": 18.02303932849097,
+      "lat": 49.884904710117404,
+      "H_base_m": 348.96,
+      "H_min_m": 348.59,
+      "H_max_m": 349.21,
+      "terrain_diff_m": 0.62,
+      "width_m": 25,
+      "depth_m": 15,
+      "angle_deg_ccw_from_east": 0.003750342532496165,
+      "floors": 2,
+      "height_to_roof_m": 8.8,
+      "H_roof_m": 357.76,
+      "dwellings": 6,
+      "footprint_m2": 375,
+      "facade": "světlá minerální omítka, dřevo, kámen",
+      "foundation": "nízký sokl",
+      "original_id": "B06",
+      "district": "Pohořelice",
+      "district_code": "P",
+      "footprint_EN_m": [
+        [
+          54.92794177778101,
+          -878.6841254129788
+        ],
+        [
+          79.92794180244397,
+          -878.6824890258082
+        ],
+        [
+          79.92695997683647,
+          -863.6824890628122
+        ],
+        [
+          54.92695995377198,
+          -863.6841254507827
+        ],
+        [
+          54.92794177778101,
+          -878.6841254129788
+        ]
+      ],
+      "visual_asset_id": "P-B06",
+      "asset_state": "planned"
+    },
+    {
+      "id": "P-B07",
+      "name": "Terasový dům 01",
+      "kind": "building",
+      "status": "návrh",
+      "type": "terrace",
+      "east_m": -37.57785103959404,
+      "north_m": -790.1901802175473,
+      "lon": 18.021578209984256,
+      "lat": 49.8856328923563,
+      "H_base_m": 354.85,
+      "H_min_m": 353.77,
+      "H_max_m": 355.74,
+      "terrain_diff_m": 1.97,
+      "width_m": 16,
+      "depth_m": 24,
+      "angle_deg_ccw_from_east": -3.9962497276679794,
+      "floors": 2,
+      "height_to_roof_m": 8.3,
+      "H_roof_m": 363.15000000000003,
+      "dwellings": 3,
+      "footprint_m2": 384,
+      "facade": "dřevo, kamenný sokl",
+      "foundation": "stupňovaný sokl / nosná konstrukce",
+      "original_id": "B07",
+      "district": "Pohořelice",
+      "district_code": "P",
+      "footprint_EN_m": [
+        [
+          -46.39469411480011,
+          -801.6034741477615
+        ],
+        [
+          -30.433596248387435,
+          -802.7185330076724
+        ],
+        [
+          -28.761007965960633,
+          -778.7768862865456
+        ],
+        [
+          -44.722105830050225,
+          -777.6618274270465
+        ],
+        [
+          -46.39469411480011,
+          -801.6034741477615
+        ]
+      ],
+      "visual_asset_id": "P-B07",
+      "asset_state": "planned"
+    },
+    {
+      "id": "P-B08",
+      "name": "Terasový dům 02",
+      "kind": "building",
+      "status": "návrh",
+      "type": "terrace",
+      "east_m": -38.575560127678614,
+      "north_m": -825.1902455738674,
+      "lon": 18.021564330505207,
+      "lat": 49.885318219500505,
+      "H_base_m": 354.48,
+      "H_min_m": 353.82,
+      "H_max_m": 355.45,
+      "terrain_diff_m": 1.63,
+      "width_m": 16,
+      "depth_m": 24,
+      "angle_deg_ccw_from_east": 0.0037502545110620275,
+      "floors": 2,
+      "height_to_roof_m": 8.3,
+      "H_roof_m": 362.78000000000003,
+      "dwellings": 3,
+      "footprint_m2": 384,
+      "facade": "dřevo, kamenný sokl",
+      "foundation": "stupňovaný sokl / nosná konstrukce",
+      "original_id": "B08",
+      "district": "Pohořelice",
+      "district_code": "P",
+      "footprint_EN_m": [
+        [
+          -46.57477467954604,
+          -837.190769174442
+        ],
+        [
+          -30.57477466782779,
+          -837.1897219079794
+        ],
+        [
+          -30.576345577843327,
+          -813.1897219730656
+        ],
+        [
+          -46.5763455869774,
+          -813.1907692403863
+        ],
+        [
+          -46.57477467954604,
+          -837.190769174442
+        ]
+      ],
+      "visual_asset_id": "P-B08",
+      "asset_state": "planned"
+    },
+    {
+      "id": "P-B09",
+      "name": "Terasový dům 03",
+      "kind": "building",
+      "status": "návrh",
+      "type": "terrace",
+      "east_m": -34.57326921889671,
+      "north_m": -860.1899836615978,
+      "lon": 18.021620024532698,
+      "lat": 49.8850035498778,
+      "H_base_m": 353.73,
+      "H_min_m": 352.2,
+      "H_max_m": 355.06,
+      "terrain_diff_m": 2.86,
+      "width_m": 16,
+      "depth_m": 24,
+      "angle_deg_ccw_from_east": 12.003750206242334,
+      "floors": 2,
+      "height_to_roof_m": 8.3,
+      "H_roof_m": 362.03000000000003,
+      "dwellings": 3,
+      "footprint_m2": 384,
+      "facade": "dřevo, kamenný sokl",
+      "foundation": "stupňovaný sokl / nosná konstrukce",
+      "original_id": "B09",
+      "district": "Pohořelice",
+      "district_code": "P",
+      "footprint_EN_m": [
+        [
+          -39.902632582580345,
+          -873.591397245508
+        ],
+        [
+          -24.252488694866827,
+          -870.2637858192725
+        ],
+        [
+          -29.243905857065847,
+          -846.788570076181
+        ],
+        [
+          -44.894049741782084,
+          -850.1161815017597
+        ],
+        [
+          -39.902632582580345,
+          -873.591397245508
+        ]
+      ],
+      "visual_asset_id": "P-B09",
+      "asset_state": "planned"
+    },
+    {
+      "id": "P-B10",
+      "name": "Zahradní dům 01",
+      "kind": "building",
+      "status": "návrh",
+      "type": "villa",
+      "east_m": 34.416716184053534,
+      "north_m": -707.1854676810456,
+      "lon": 18.022580010693954,
+      "lat": 49.88637915750338,
+      "H_base_m": 347.19,
+      "H_min_m": 345.68,
+      "H_max_m": 348.66,
+      "terrain_diff_m": 2.98,
+      "width_m": 22,
+      "depth_m": 12,
+      "angle_deg_ccw_from_east": -7.996249653526753,
+      "floors": 2,
+      "height_to_roof_m": 7.8,
+      "H_roof_m": 354.99,
+      "dwellings": 2,
+      "footprint_m2": 264,
+      "facade": "dřevo, světlá omítka",
+      "foundation": "stupňovaný sokl / nosná konstrukce",
+      "original_id": "B10",
+      "district": "Pohořelice",
+      "district_code": "P",
+      "footprint_EN_m": [
+        [
+          22.68901753024155,
+          -711.596939634624
+        ],
+        [
+          44.47511545195798,
+          -714.6573218400026
+        ],
+        [
+          46.144414837607556,
+          -702.7739957287283
+        ],
+        [
+          24.35831691709426,
+          -699.7136135233408
+        ],
+        [
+          22.68901753024155,
+          -711.596939634624
+        ]
+      ],
+      "visual_asset_id": "P-B10",
+      "asset_state": "planned"
+    },
+    {
+      "id": "P-B11",
+      "name": "Zahradní dům 02",
+      "kind": "building",
+      "status": "návrh",
+      "type": "villa",
+      "east_m": 69.41691254609368,
+      "north_m": -710.1831767227015,
+      "lon": 18.023067040012116,
+      "lat": 49.88635220316694,
+      "H_base_m": 343.7,
+      "H_min_m": 342.15,
+      "H_max_m": 345.05,
+      "terrain_diff_m": 2.9,
+      "width_m": 22,
+      "depth_m": 12,
+      "angle_deg_ccw_from_east": -7.996249624659613,
+      "floors": 2,
+      "height_to_roof_m": 7.8,
+      "H_roof_m": 351.5,
+      "dwellings": 2,
+      "footprint_m2": 264,
+      "facade": "dřevo, světlá omítka",
+      "foundation": "stupňovaný sokl / nosná konstrukce",
+      "original_id": "B11",
+      "district": "Pohořelice",
+      "district_code": "P",
+      "footprint_EN_m": [
+        [
+          57.68921389274657,
+          -714.5946486806888
+        ],
+        [
+          79.47531181589919,
+          -717.6550308769669
+        ],
+        [
+          81.14461119868112,
+          -705.771704762066
+        ],
+        [
+          59.358513277183114,
+          -702.7113225678779
+        ],
+        [
+          57.68921389274657,
+          -714.5946486806888
+        ]
+      ],
+      "visual_asset_id": "P-B11",
+      "asset_state": "planned"
+    },
+    {
+      "id": "P-B12",
+      "name": "Zahradní dům 03",
+      "kind": "building",
+      "status": "návrh",
+      "type": "villa",
+      "east_m": 134.4249636293429,
+      "north_m": -833.178921772155,
+      "lon": 18.02397158775185,
+      "lat": 49.88524638238554,
+      "H_base_m": 348.22,
+      "H_min_m": 347.11,
+      "H_max_m": 349.44,
+      "terrain_diff_m": 2.33,
+      "width_m": 15,
+      "depth_m": 21,
+      "angle_deg_ccw_from_east": 0.003750386352263104,
+      "floors": 2,
+      "height_to_roof_m": 7.8,
+      "H_roof_m": 356.02000000000004,
+      "dwellings": 2,
+      "footprint_m2": 315,
+      "facade": "dřevo, světlá omítka",
+      "foundation": "stupňovaný sokl / nosná konstrukce",
+      "original_id": "B12",
+      "district": "Pohořelice",
+      "district_code": "P",
+      "footprint_EN_m": [
+        [
+          126.92565090815248,
+          -843.67941267306
+        ],
+        [
+          141.9256509198956,
+          -843.6784308247109
+        ],
+        [
+          141.92427634896143,
+          -822.6784308715746
+        ],
+        [
+          126.92427633955518,
+          -822.6794127208113
+        ],
+        [
+          126.92565090815248,
+          -843.67941267306
+        ]
+      ],
+      "visual_asset_id": "P-B12",
+      "asset_state": "planned"
+    },
+    {
+      "id": "P-B13",
+      "name": "Zahradní dům 04",
+      "kind": "building",
+      "status": "návrh",
+      "type": "villa",
+      "east_m": 134.42732003076006,
+      "north_m": -869.1789216918555,
+      "lon": 18.023971608033577,
+      "lat": 49.88492271952473,
+      "H_base_m": 351.14,
+      "H_min_m": 349.95,
+      "H_max_m": 352.33,
+      "terrain_diff_m": 2.39,
+      "width_m": 15,
+      "depth_m": 21,
+      "angle_deg_ccw_from_east": 0.003750385877144032,
+      "floors": 2,
+      "height_to_roof_m": 7.8,
+      "H_roof_m": 358.94,
+      "dwellings": 2,
+      "footprint_m2": 315,
+      "facade": "dřevo, světlá omítka",
+      "foundation": "stupňovaný sokl / nosná konstrukce",
+      "original_id": "B13",
+      "district": "Pohořelice",
+      "district_code": "P",
+      "footprint_EN_m": [
+        [
+          126.9280073054237,
+          -879.6794125908547
+        ],
+        [
+          141.92800732079428,
+          -879.6784307443338
+        ],
+        [
+          141.92663275442098,
+          -858.6784307900324
+        ],
+        [
+          126.92663274140207,
+          -858.6794126392809
+        ],
+        [
+          126.9280073054237,
+          -879.6794125908547
+        ]
+      ],
+      "visual_asset_id": "P-B13",
+      "asset_state": "planned"
+    },
+    {
+      "id": "P-B14",
+      "name": "Zahradní dům 05",
+      "kind": "building",
+      "status": "návrh",
+      "type": "villa",
+      "east_m": 134.4226072208074,
+      "north_m": -797.1789218567022,
+      "lon": 18.023971567469793,
+      "lat": 49.88557004522814,
+      "H_base_m": 344.92,
+      "H_min_m": 343.77,
+      "H_max_m": 345.96,
+      "terrain_diff_m": 2.19,
+      "width_m": 15,
+      "depth_m": 21,
+      "angle_deg_ccw_from_east": 0.003750408867591296,
+      "floors": 2,
+      "height_to_roof_m": 7.8,
+      "H_roof_m": 352.72,
+      "dwellings": 2,
+      "footprint_m2": 315,
+      "facade": "dřevo, světlá omítka",
+      "foundation": "stupňovaný sokl / nosná konstrukce",
+      "original_id": "B14",
+      "district": "Pohořelice",
+      "district_code": "P",
+      "footprint_EN_m": [
+        [
+          126.923294503544,
+          -807.6794127553284
+        ],
+        [
+          141.9232945110388,
+          -807.678430903679
+        ],
+        [
+          141.9219199364245,
+          -786.6784309523354
+        ],
+        [
+          126.92191993036899,
+          -786.6794128038276
+        ],
+        [
+          126.923294503544,
+          -807.6794127553284
+        ]
+      ],
+      "visual_asset_id": "P-B14",
+      "asset_state": "planned"
+    },
+    {
+      "id": "P-B15",
+      "name": "Ateliér / dílna",
+      "kind": "building",
+      "status": "návrh",
+      "type": "mixed",
+      "east_m": 22.43163992269661,
+      "north_m": -935.1862525586362,
+      "lon": 18.02241322441258,
+      "lat": 49.88432928632443,
+      "H_base_m": 347.25,
+      "H_min_m": 346.61,
+      "H_max_m": 347.65,
+      "terrain_diff_m": 1.03,
+      "width_m": 18,
+      "depth_m": 14,
+      "angle_deg_ccw_from_east": 0.0037502860463929488,
+      "floors": 1,
+      "height_to_roof_m": 5.5,
+      "H_roof_m": 352.75,
+      "dwellings": 0,
+      "footprint_m2": 252,
+      "facade": "omítka, kámen, dřevo",
+      "foundation": "nízký sokl",
+      "original_id": "B15",
+      "district": "Pohořelice",
+      "district_code": "P",
+      "footprint_EN_m": [
+        [
+          13.432098089823155,
+          -942.1868416343461
+        ],
+        [
+          31.432098116299372,
+          -942.185663447997
+        ],
+        [
+          31.431181754927795,
+          -928.1856634825564
+        ],
+        [
+          13.431181730089076,
+          -928.1868416697446
+        ],
+        [
+          13.432098089823155,
+          -942.1868416343461
+        ]
+      ],
+      "visual_asset_id": "P-B15",
+      "asset_state": "planned"
+    },
+    {
+      "id": "P-B16",
+      "name": "Pavilon severního parku",
+      "kind": "building",
+      "status": "návrh",
+      "type": "pavilion",
+      "east_m": 274.40931941715655,
+      "north_m": -594.1697581578428,
+      "lon": 18.02591960248309,
+      "lat": 49.88739517829544,
+      "H_base_m": 322.87,
+      "H_min_m": 322.29,
+      "H_max_m": 323.54,
+      "terrain_diff_m": 1.26,
+      "width_m": 16,
+      "depth_m": 11,
+      "angle_deg_ccw_from_east": 0.0037505388304994516,
+      "floors": 1,
+      "height_to_roof_m": 4.6,
+      "H_roof_m": 327.47,
+      "dwellings": 0,
+      "footprint_m2": 176,
+      "facade": "dřevo, sklo, lehká zelená střecha",
+      "foundation": "nízký sokl",
+      "original_id": "B16",
+      "district": "Pohořelice",
+      "district_code": "P",
+      "footprint_EN_m": [
+        [
+          266.4096794444908,
+          -599.6702818225516
+        ],
+        [
+          282.40967942889677,
+          -599.6692344746525
+        ],
+        [
+          282.40895938989,
+          -588.6692344951066
+        ],
+        [
+          266.4089594058826,
+          -588.6702818425022
+        ],
+        [
+          266.4096794444908,
+          -599.6702818225516
+        ]
+      ],
+      "visual_asset_id": "P-B16",
+      "asset_state": "planned"
+    },
+    {
+      "id": "P-B17",
+      "name": "Lesní čítárna",
+      "kind": "building",
+      "status": "návrh",
+      "type": "pavilion",
+      "east_m": 417.4092538198143,
+      "north_m": -593.1603973497411,
+      "lon": 18.02790949809878,
+      "lat": 49.887404170479016,
+      "H_base_m": 315.63,
+      "H_min_m": 314.75,
+      "H_max_m": 316.71,
+      "terrain_diff_m": 1.96,
+      "width_m": 14,
+      "depth_m": 10,
+      "angle_deg_ccw_from_east": -9.996249342985461,
+      "floors": 1,
+      "height_to_roof_m": 4.2,
+      "H_roof_m": 319.83,
+      "dwellings": 0,
+      "footprint_m2": 140,
+      "facade": "dřevo, sklo, lehká zelená střecha",
+      "foundation": "stupňovaný sokl / nosná konstrukce",
+      "original_id": "B17",
+      "district": "Pohořelice",
+      "district_code": "P",
+      "footprint_EN_m": [
+        [
+          409.64760142281045,
+          -596.8694069687386
+        ],
+        [
+          423.43506908791454,
+          -599.2995789188096
+        ],
+        [
+          425.1709062160202,
+          -589.4513877313634
+        ],
+        [
+          411.3834385527279,
+          -587.0212157806776
+        ],
+        [
+          409.64760142281045,
+          -596.8694069687386
+        ]
+      ],
+      "visual_asset_id": "P-B17",
+      "asset_state": "planned"
+    },
+    {
+      "id": "D-B01",
+      "district": "Dubinka",
+      "kind": "building",
+      "name": "Lesní brána – informační a vzdělávací pavilon",
+      "status": "virtuální návrh",
+      "east_m": -999.0,
+      "north_m": 922.0,
+      "lon": 18.00819574641028,
+      "lat": 49.90102571491516,
+      "width_m": 18,
+      "depth_m": 13,
+      "angle_deg_ccw_from_east": 12.00000000000029,
+      "H_base_m": 326.06,
+      "H_min_m": 324.53,
+      "H_max_m": 327.5,
+      "terrain_diff_m": 2.97,
+      "footprint_m2": 234.0,
+      "zone": "D-Z01",
+      "type": "civic",
+      "floors": 1,
+      "height_to_roof_m": 5.6,
+      "dwellings": 0,
+      "facade": "dřevo, kámen, sklo",
+      "foundation": "stupňovaný minerální sokl / lehká nosná konstrukce",
+      "H_roof_m": 331.66,
+      "original_id": "D-B01",
+      "district_code": "D",
+      "footprint_EN_m": [
+        [
+          -1006.4519024162888,
+          913.7708353778704
+        ],
+        [
+          -988.8452456030803,
+          917.5132458125901
+        ],
+        [
+          -991.5480975837112,
+          930.2291646221296
+        ],
+        [
+          -1009.1547543969197,
+          926.4867541874099
+        ],
+        [
+          -1006.4519024162888,
+          913.7708353778704
+        ]
+      ],
+      "visual_asset_id": "D-B01",
+      "asset_state": "planned"
+    },
+    {
+      "id": "D-B02",
+      "district": "Dubinka",
+      "kind": "building",
+      "name": "Kavárna a půjčovna kol",
+      "status": "virtuální návrh",
+      "east_m": -1000.0,
+      "north_m": 856.0,
+      "lon": 18.008181997845597,
+      "lat": 49.90043233295557,
+      "width_m": 15,
+      "depth_m": 12,
+      "angle_deg_ccw_from_east": 18.000000000000323,
+      "H_base_m": 331.56,
+      "H_min_m": 329.8,
+      "H_max_m": 332.94,
+      "terrain_diff_m": 3.14,
+      "footprint_m2": 180.0,
+      "zone": "D-Z01",
+      "type": "mixed",
+      "floors": 1,
+      "height_to_roof_m": 5.0,
+      "dwellings": 0,
+      "facade": "modřín, transparentní parter",
+      "foundation": "stupňovaný minerální sokl / lehká nosná konstrukce",
+      "H_roof_m": 336.56,
+      "original_id": "D-B02",
+      "district_code": "D",
+      "footprint_EN_m": [
+        [
+          -1005.2788219059639,
+          847.976033444417
+        ],
+        [
+          -991.0129741615367,
+          852.6112883600413
+        ],
+        [
+          -994.7211780940361,
+          864.023966555583
+        ],
+        [
+          -1008.9870258384633,
+          859.3887116399587
+        ],
+        [
+          -1005.2788219059639,
+          847.976033444417
+        ]
+      ],
+      "visual_asset_id": "D-B02",
+      "asset_state": "planned"
+    },
+    {
+      "id": "D-B04",
+      "district": "Dubinka",
+      "kind": "building",
+      "name": "Dům Dub A",
+      "status": "virtuální návrh",
+      "east_m": -925.0,
+      "north_m": 939.0,
+      "lon": 18.009225731907783,
+      "lat": 49.90117867420974,
+      "width_m": 13,
+      "depth_m": 11,
+      "angle_deg_ccw_from_east": 9.99999999999989,
+      "H_base_m": 327.81,
+      "H_min_m": 327.17,
+      "H_max_m": 328.77,
+      "terrain_diff_m": 1.59,
+      "footprint_m2": 143.0,
+      "zone": "D-Z02",
+      "type": "villa",
+      "floors": 2,
+      "height_to_roof_m": 7.9,
+      "dwellings": 1,
+      "facade": "dřevo, světlá omítka",
+      "foundation": "stupňovaný minerální sokl / lehká nosná konstrukce",
+      "H_roof_m": 335.71,
+      "original_id": "D-B04",
+      "district_code": "D",
+      "footprint_EN_m": [
+        [
+          -930.4461854174112,
+          932.4548442035978
+        ],
+        [
+          -917.6436846282525,
+          934.7122705132679
+        ],
+        [
+          -919.5538145825888,
+          945.5451557964022
+        ],
+        [
+          -932.3563153717475,
+          943.2877294867321
+        ],
+        [
+          -930.4461854174112,
+          932.4548442035978
+        ]
+      ],
+      "visual_asset_id": "D-B04",
+      "asset_state": "planned"
+    },
+    {
+      "id": "D-B05",
+      "district": "Dubinka",
+      "kind": "building",
+      "name": "Dům Dub B",
+      "status": "virtuální návrh",
+      "east_m": -896.0,
+      "north_m": 973.0,
+      "lon": 18.00962931329201,
+      "lat": 49.901484399045856,
+      "width_m": 13,
+      "depth_m": 11,
+      "angle_deg_ccw_from_east": 8.000000000000139,
+      "H_base_m": 323.42,
+      "H_min_m": 322.22,
+      "H_max_m": 324.52,
+      "terrain_diff_m": 2.3,
+      "footprint_m2": 143.0,
+      "zone": "D-Z02",
+      "type": "villa",
+      "floors": 2,
+      "height_to_roof_m": 7.9,
+      "dwellings": 1,
+      "facade": "dřevo, světlá omítka",
+      "foundation": "stupňovaný minerální sokl / lehká nosná konstrukce",
+      "H_roof_m": 331.32,
+      "original_id": "D-B05",
+      "district_code": "D",
+      "footprint_EN_m": [
+        [
+          -901.6712903915399,
+          966.648900465681
+        ],
+        [
+          -888.7978054978995,
+          968.4581507781618
+        ],
+        [
+          -890.3287096084601,
+          979.351099534319
+        ],
+        [
+          -903.2021945021005,
+          977.5418492218382
+        ],
+        [
+          -901.6712903915399,
+          966.648900465681
+        ]
+      ],
+      "visual_asset_id": "D-B05",
+      "asset_state": "planned"
+    },
+    {
+      "id": "D-B06",
+      "district": "Dubinka",
+      "kind": "building",
+      "name": "Dům Dub C",
+      "status": "virtuální návrh",
+      "east_m": -866.0,
+      "north_m": 967.0,
+      "lon": 18.010046908868777,
+      "lat": 49.901430499544,
+      "width_m": 13,
+      "depth_m": 11,
+      "angle_deg_ccw_from_east": 0.0,
+      "H_base_m": 323.2,
+      "H_min_m": 322.06,
+      "H_max_m": 324.39,
+      "terrain_diff_m": 2.33,
+      "footprint_m2": 143.0,
+      "zone": "D-Z02",
+      "type": "villa",
+      "floors": 2,
+      "height_to_roof_m": 7.5,
+      "dwellings": 1,
+      "facade": "dřevo, světlá omítka",
+      "foundation": "stupňovaný minerální sokl / lehká nosná konstrukce",
+      "H_roof_m": 330.7,
+      "original_id": "D-B06",
+      "district_code": "D",
+      "footprint_EN_m": [
+        [
+          -872.5,
+          961.5
+        ],
+        [
+          -859.5,
+          961.5
+        ],
+        [
+          -859.5,
+          972.5
+        ],
+        [
+          -872.5,
+          972.5
+        ],
+        [
+          -872.5,
+          961.5
+        ]
+      ],
+      "visual_asset_id": "D-B06",
+      "asset_state": "planned"
+    },
+    {
+      "id": "D-B07",
+      "district": "Dubinka",
+      "kind": "building",
+      "name": "Dům Dub D",
+      "status": "virtuální návrh",
+      "east_m": -838.0,
+      "north_m": 939.0,
+      "lon": 18.0104367124537,
+      "lat": 49.90117880232901,
+      "width_m": 13,
+      "depth_m": 11,
+      "angle_deg_ccw_from_east": -8.000000000000139,
+      "H_base_m": 325.91,
+      "H_min_m": 325.14,
+      "H_max_m": 326.68,
+      "terrain_diff_m": 1.54,
+      "footprint_m2": 143.0,
+      "zone": "D-Z02",
+      "type": "villa",
+      "floors": 2,
+      "height_to_roof_m": 7.5,
+      "dwellings": 1,
+      "facade": "dřevo, světlá omítka",
+      "foundation": "stupňovaný minerální sokl / lehká nosná konstrukce",
+      "H_roof_m": 333.41,
+      "original_id": "D-B07",
+      "district_code": "D",
+      "footprint_EN_m": [
+        [
+          -845.2021945021005,
+          934.4581507781618
+        ],
+        [
+          -832.3287096084601,
+          932.648900465681
+        ],
+        [
+          -830.7978054978995,
+          943.5418492218382
+        ],
+        [
+          -843.6712903915399,
+          945.351099534319
+        ],
+        [
+          -845.2021945021005,
+          934.4581507781618
+        ]
+      ],
+      "visual_asset_id": "D-B07",
+      "asset_state": "planned"
+    },
+    {
+      "id": "D-B08",
+      "district": "Dubinka",
+      "kind": "building",
+      "name": "Dům Dub E",
+      "status": "virtuální návrh",
+      "east_m": -796.0,
+      "north_m": 927.0,
+      "lon": 18.011021348460545,
+      "lat": 49.90107097233516,
+      "width_m": 13,
+      "depth_m": 11,
+      "angle_deg_ccw_from_east": -9.99999999999989,
+      "H_base_m": 323.54,
+      "H_min_m": 322.43,
+      "H_max_m": 324.63,
+      "terrain_diff_m": 2.2,
+      "footprint_m2": 143.0,
+      "zone": "D-Z02",
+      "type": "villa",
+      "floors": 2,
+      "height_to_roof_m": 7.5,
+      "dwellings": 1,
+      "facade": "dřevo, světlá omítka",
+      "foundation": "stupňovaný minerální sokl / lehká nosná konstrukce",
+      "H_roof_m": 331.04,
+      "original_id": "D-B08",
+      "district_code": "D",
+      "footprint_EN_m": [
+        [
+          -803.3563153717475,
+          922.7122705132679
+        ],
+        [
+          -790.5538145825888,
+          920.4548442035978
+        ],
+        [
+          -788.6436846282525,
+          931.2877294867321
+        ],
+        [
+          -801.4461854174112,
+          933.5451557964022
+        ],
+        [
+          -803.3563153717475,
+          922.7122705132679
+        ]
+      ],
+      "visual_asset_id": "D-B08",
+      "asset_state": "planned"
+    },
+    {
+      "id": "D-B09",
+      "district": "Dubinka",
+      "kind": "building",
+      "name": "Terasový dům Háj A",
+      "status": "virtuální návrh",
+      "east_m": -891.0,
+      "north_m": 882.0,
+      "lon": 18.009699120033098,
+      "lat": 49.900666261003714,
+      "width_m": 21,
+      "depth_m": 13,
+      "angle_deg_ccw_from_east": 7.000000000000105,
+      "H_base_m": 332.9,
+      "H_min_m": 332.1,
+      "H_max_m": 333.5,
+      "terrain_diff_m": 1.4,
+      "footprint_m2": 273.0,
+      "zone": "D-Z02",
+      "type": "terrace",
+      "floors": 2,
+      "height_to_roof_m": 8.5,
+      "dwellings": 3,
+      "facade": "dřevo, minerální omítka",
+      "foundation": "stupňovaný minerální sokl / lehká nosná konstrukce",
+      "H_roof_m": 341.4,
+      "original_id": "D-B09",
+      "district_code": "D",
+      "footprint_EN_m": [
+        [
+          -900.6295838601004,
+          874.2688219085774
+        ],
+        [
+          -879.7861146756327,
+          876.8280781200854
+        ],
+        [
+          -881.3704161398996,
+          889.7311780914226
+        ],
+        [
+          -902.2138853243673,
+          887.1719218799146
+        ],
+        [
+          -900.6295838601004,
+          874.2688219085774
+        ]
+      ],
+      "visual_asset_id": "D-B09",
+      "asset_state": "planned"
+    },
+    {
+      "id": "D-B10",
+      "district": "Dubinka",
+      "kind": "building",
+      "name": "Terasový dům Háj B",
+      "status": "virtuální návrh",
+      "east_m": -852.0,
+      "north_m": 880.0,
+      "lon": 18.010241972039143,
+      "lat": 49.900648336562995,
+      "width_m": 21,
+      "depth_m": 13,
+      "angle_deg_ccw_from_east": 7.000000000000105,
+      "H_base_m": 331.75,
+      "H_min_m": 330.65,
+      "H_max_m": 333.06,
+      "terrain_diff_m": 2.4,
+      "footprint_m2": 273.0,
+      "zone": "D-Z02",
+      "type": "terrace",
+      "floors": 2,
+      "height_to_roof_m": 8.5,
+      "dwellings": 3,
+      "facade": "dřevo, minerální omítka",
+      "foundation": "stupňovaný minerální sokl / lehká nosná konstrukce",
+      "H_roof_m": 340.25,
+      "original_id": "D-B10",
+      "district_code": "D",
+      "footprint_EN_m": [
+        [
+          -861.6295838601004,
+          872.2688219085774
+        ],
+        [
+          -840.7861146756327,
+          874.8280781200854
+        ],
+        [
+          -842.3704161398996,
+          887.7311780914226
+        ],
+        [
+          -863.2138853243673,
+          885.1719218799146
+        ],
+        [
+          -861.6295838601004,
+          872.2688219085774
+        ]
+      ],
+      "visual_asset_id": "D-B10",
+      "asset_state": "planned"
+    },
+    {
+      "id": "U-B01",
+      "district": "Úhorky",
+      "kind": "building",
+      "name": "Sousedský dům a klubovna",
+      "status": "virtuální návrh",
+      "east_m": -1070.0,
+      "north_m": 76.0,
+      "lon": 18.007209818978435,
+      "lat": 49.893419531167844,
+      "width_m": 23,
+      "depth_m": 16,
+      "angle_deg_ccw_from_east": -10.000000000000052,
+      "H_base_m": 380.81,
+      "H_min_m": 380.49,
+      "H_max_m": 381.05,
+      "terrain_diff_m": 0.55,
+      "footprint_m2": 368.0,
+      "zone": "U-Z01",
+      "type": "civic",
+      "floors": 2,
+      "height_to_roof_m": 8.5,
+      "dwellings": 0,
+      "facade": "dřevěné lamely, sklo",
+      "foundation": "stupňovaný minerální sokl / lehká nosná konstrukce",
+      "H_roof_m": 389.31,
+      "original_id": "U-B01",
+      "district_code": "U",
+      "footprint_EN_m": [
+        [
+          -1082.7144745809758,
+          70.11849201907204
+        ],
+        [
+          -1060.0638962616952,
+          66.12458393273265
+        ],
+        [
+          -1057.2855254190242,
+          81.88150798092796
+        ],
+        [
+          -1079.9361037383048,
+          85.87541606726735
+        ],
+        [
+          -1082.7144745809758,
+          70.11849201907204
+        ]
+      ],
+      "visual_asset_id": "U-B01",
+      "asset_state": "planned"
+    },
+    {
+      "id": "U-B02",
+      "district": "Úhorky",
+      "kind": "building",
+      "name": "Dům Sad A",
+      "status": "virtuální návrh",
+      "east_m": -1152.0,
+      "north_m": 29.0,
+      "lon": 18.006068758025236,
+      "lat": 49.8929968197634,
+      "width_m": 25,
+      "depth_m": 17,
+      "angle_deg_ccw_from_east": -7.999999999999927,
+      "H_base_m": 380.91,
+      "H_min_m": 380.63,
+      "H_max_m": 381.06,
+      "terrain_diff_m": 0.43,
+      "footprint_m2": 425.0,
+      "zone": "U-Z01",
+      "type": "apartment",
+      "floors": 3,
+      "height_to_roof_m": 10.8,
+      "dwellings": 8,
+      "facade": "minerální omítka, dřevo",
+      "foundation": "stupňovaný minerální sokl / lehká nosná konstrukce",
+      "H_roof_m": 391.71000000000004,
+      "original_id": "U-B02",
+      "district_code": "U",
+      "footprint_EN_m": [
+        [
+          -1165.5613222174302,
+          22.32238517769747
+        ],
+        [
+          -1140.804620498891,
+          18.843057653695837
+        ],
+        [
+          -1138.4386777825698,
+          35.67761482230253
+        ],
+        [
+          -1163.195379501109,
+          39.15694234630416
+        ],
+        [
+          -1165.5613222174302,
+          22.32238517769747
+        ]
+      ],
+      "visual_asset_id": "U-B02",
+      "asset_state": "planned"
+    },
+    {
+      "id": "U-B03",
+      "district": "Úhorky",
+      "kind": "building",
+      "name": "Dům Sad B",
+      "status": "virtuální návrh",
+      "east_m": -1080.0,
+      "north_m": -19.0,
+      "lon": 18.007070913399662,
+      "lat": 49.89256540407683,
+      "width_m": 25,
+      "depth_m": 17,
+      "angle_deg_ccw_from_east": -7.999999999999927,
+      "H_base_m": 382.45,
+      "H_min_m": 381.98,
+      "H_max_m": 382.82,
+      "terrain_diff_m": 0.85,
+      "footprint_m2": 425.0,
+      "zone": "U-Z01",
+      "type": "apartment",
+      "floors": 3,
+      "height_to_roof_m": 10.8,
+      "dwellings": 8,
+      "facade": "minerální omítka, dřevo",
+      "foundation": "stupňovaný minerální sokl / lehká nosná konstrukce",
+      "H_roof_m": 393.25,
+      "original_id": "U-B03",
+      "district_code": "U",
+      "footprint_EN_m": [
+        [
+          -1093.5613222174302,
+          -25.67761482230253
+        ],
+        [
+          -1068.804620498891,
+          -29.156942346304163
+        ],
+        [
+          -1066.4386777825698,
+          -12.322385177697468
+        ],
+        [
+          -1091.195379501109,
+          -8.843057653695835
+        ],
+        [
+          -1093.5613222174302,
+          -25.67761482230253
+        ]
+      ],
+      "visual_asset_id": "U-B03",
+      "asset_state": "planned"
+    },
+    {
+      "id": "U-B04",
+      "district": "Úhorky",
+      "kind": "building",
+      "name": "Dům Sad C",
+      "status": "virtuální návrh",
+      "east_m": -1090.0,
+      "north_m": -86.0,
+      "lon": 18.006931933818105,
+      "lat": 49.89196301417281,
+      "width_m": 23,
+      "depth_m": 16,
+      "angle_deg_ccw_from_east": -7.999999999999887,
+      "H_base_m": 383.55,
+      "H_min_m": 383.16,
+      "H_max_m": 383.71,
+      "terrain_diff_m": 0.55,
+      "footprint_m2": 368.0,
+      "zone": "U-Z01",
+      "type": "apartment",
+      "floors": 3,
+      "height_to_roof_m": 10.2,
+      "dwellings": 6,
+      "facade": "minerální omítka, dřevo",
+      "foundation": "stupňovaný minerální sokl / lehká nosná konstrukce",
+      "H_roof_m": 393.75,
+      "original_id": "U-B04",
+      "district_code": "U",
+      "footprint_EN_m": [
+        [
+          -1102.5014675982086,
+          -92.32165388889182
+        ],
+        [
+          -1079.7253020171527,
+          -95.52263521097332
+        ],
+        [
+          -1077.4985324017914,
+          -79.67834611110818
+        ],
+        [
+          -1100.2746979828473,
+          -76.47736478902668
+        ],
+        [
+          -1102.5014675982086,
+          -92.32165388889182
+        ]
+      ],
+      "visual_asset_id": "U-B04",
+      "asset_state": "planned"
+    },
+    {
+      "id": "U-B05",
+      "district": "Úhorky",
+      "kind": "building",
+      "name": "Dům u dvora A",
+      "status": "virtuální návrh",
+      "east_m": -1150.0,
+      "north_m": -102.0,
+      "lon": 18.006096981439317,
+      "lat": 49.891819051948,
+      "width_m": 22,
+      "depth_m": 13,
+      "angle_deg_ccw_from_east": 0.0,
+      "H_base_m": 383.19,
+      "H_min_m": 382.9,
+      "H_max_m": 383.58,
+      "terrain_diff_m": 0.68,
+      "footprint_m2": 286.0,
+      "zone": "U-Z01",
+      "type": "terrace",
+      "floors": 2,
+      "height_to_roof_m": 8.2,
+      "dwellings": 3,
+      "facade": "dřevo, kámen",
+      "foundation": "stupňovaný minerální sokl / lehká nosná konstrukce",
+      "H_roof_m": 391.39,
+      "original_id": "U-B05",
+      "district_code": "U",
+      "footprint_EN_m": [
+        [
+          -1161.0,
+          -108.5
+        ],
+        [
+          -1139.0,
+          -108.5
+        ],
+        [
+          -1139.0,
+          -95.5
+        ],
+        [
+          -1161.0,
+          -95.5
+        ],
+        [
+          -1161.0,
+          -108.5
+        ]
+      ],
+      "visual_asset_id": "U-B05",
+      "asset_state": "planned"
+    },
+    {
+      "id": "U-B06",
+      "district": "Úhorky",
+      "kind": "building",
+      "name": "Dům u dvora B",
+      "status": "virtuální návrh",
+      "east_m": -1050.0,
+      "north_m": -105.0,
+      "lon": 18.007488652029576,
+      "lat": 49.89179226379746,
+      "width_m": 22,
+      "depth_m": 13,
+      "angle_deg_ccw_from_east": 0.0,
+      "H_base_m": 382.32,
+      "H_min_m": 381.68,
+      "H_max_m": 382.93,
+      "terrain_diff_m": 1.25,
+      "footprint_m2": 286.0,
+      "zone": "U-Z01",
+      "type": "terrace",
+      "floors": 2,
+      "height_to_roof_m": 8.2,
+      "dwellings": 3,
+      "facade": "dřevo, kámen",
+      "foundation": "stupňovaný minerální sokl / lehká nosná konstrukce",
+      "H_roof_m": 390.52,
+      "original_id": "U-B06",
+      "district_code": "U",
+      "footprint_EN_m": [
+        [
+          -1061.0,
+          -111.5
+        ],
+        [
+          -1039.0,
+          -111.5
+        ],
+        [
+          -1039.0,
+          -98.5
+        ],
+        [
+          -1061.0,
+          -98.5
+        ],
+        [
+          -1061.0,
+          -111.5
+        ]
+      ],
+      "visual_asset_id": "U-B06",
+      "asset_state": "planned"
+    },
+    {
+      "id": "U-B07",
+      "district": "Úhorky",
+      "kind": "building",
+      "name": "Dům Zahrada A",
+      "status": "virtuální návrh",
+      "east_m": -975.0,
+      "north_m": 72.0,
+      "lon": 18.008531952112964,
+      "lat": 49.893383730926395,
+      "width_m": 14,
+      "depth_m": 12,
+      "angle_deg_ccw_from_east": -8.999999999999966,
+      "H_base_m": 376.88,
+      "H_min_m": 376.44,
+      "H_max_m": 377.12,
+      "terrain_diff_m": 0.68,
+      "footprint_m2": 168.0,
+      "zone": "U-Z02",
+      "type": "villa",
+      "floors": 2,
+      "height_to_roof_m": 7.6,
+      "dwellings": 1,
+      "facade": "dřevo, zelená střecha",
+      "foundation": "stupňovaný minerální sokl / lehká nosná konstrukce",
+      "H_roof_m": 384.48,
+      "original_id": "U-B07",
+      "district_code": "U",
+      "footprint_EN_m": [
+        [
+          -982.8524251744074,
+          67.16891121171079
+        ],
+        [
+          -969.0247884060753,
+          64.97882870114756
+        ],
+        [
+          -967.1475748255926,
+          76.83108878828921
+        ],
+        [
+          -980.9752115939247,
+          79.02117129885244
+        ],
+        [
+          -982.8524251744074,
+          67.16891121171079
+        ]
+      ],
+      "visual_asset_id": "U-B07",
+      "asset_state": "planned"
+    },
+    {
+      "id": "U-B08",
+      "district": "Úhorky",
+      "kind": "building",
+      "name": "Dům Zahrada B",
+      "status": "virtuální návrh",
+      "east_m": -942.0,
+      "north_m": 68.0,
+      "lon": 18.00899122531257,
+      "lat": 49.89334782127008,
+      "width_m": 14,
+      "depth_m": 12,
+      "angle_deg_ccw_from_east": -8.999999999999966,
+      "H_base_m": 375.66,
+      "H_min_m": 375.4,
+      "H_max_m": 375.94,
+      "terrain_diff_m": 0.53,
+      "footprint_m2": 168.0,
+      "zone": "U-Z02",
+      "type": "villa",
+      "floors": 2,
+      "height_to_roof_m": 7.6,
+      "dwellings": 1,
+      "facade": "dřevo, zelená střecha",
+      "foundation": "stupňovaný minerální sokl / lehká nosná konstrukce",
+      "H_roof_m": 383.26000000000005,
+      "original_id": "U-B08",
+      "district_code": "U",
+      "footprint_EN_m": [
+        [
+          -949.8524251744074,
+          63.168911211710785
+        ],
+        [
+          -936.0247884060753,
+          60.978828701147556
+        ],
+        [
+          -934.1475748255926,
+          72.83108878828921
+        ],
+        [
+          -947.9752115939247,
+          75.02117129885244
+        ],
+        [
+          -949.8524251744074,
+          63.168911211710785
+        ]
+      ],
+      "visual_asset_id": "U-B08",
+      "asset_state": "planned"
+    },
+    {
+      "id": "U-B09",
+      "district": "Úhorky",
+      "kind": "building",
+      "name": "Dům Zahrada C",
+      "status": "virtuální návrh",
+      "east_m": -907.0,
+      "north_m": 53.0,
+      "lon": 18.00947835773371,
+      "lat": 49.89321301598437,
+      "width_m": 14,
+      "depth_m": 12,
+      "angle_deg_ccw_from_east": -7.000000000000024,
+      "H_base_m": 374.13,
+      "H_min_m": 373.77,
+      "H_max_m": 374.53,
+      "terrain_diff_m": 0.76,
+      "footprint_m2": 168.0,
+      "zone": "U-Z02",
+      "type": "villa",
+      "floors": 2,
+      "height_to_roof_m": 7.6,
+      "dwellings": 1,
+      "facade": "dřevo, zelená střecha",
+      "foundation": "stupňovaný minerální sokl / lehká nosná konstrukce",
+      "H_roof_m": 381.73,
+      "original_id": "U-B09",
+      "district_code": "U",
+      "footprint_EN_m": [
+        [
+          -914.6790391219201,
+          47.8978084939881
+        ],
+        [
+          -900.7833929989417,
+          46.191637686316035
+        ],
+        [
+          -899.3209608780799,
+          58.1021915060119
+        ],
+        [
+          -913.2166070010583,
+          59.808362313683965
+        ],
+        [
+          -914.6790391219201,
+          47.8978084939881
+        ]
+      ],
+      "visual_asset_id": "U-B09",
+      "asset_state": "planned"
+    },
+    {
+      "id": "U-B10",
+      "district": "Úhorky",
+      "kind": "building",
+      "name": "Dům Zahrada D",
+      "status": "virtuální návrh",
+      "east_m": -871.0,
+      "north_m": 44.0,
+      "lon": 18.00997939091586,
+      "lat": 49.893132153838984,
+      "width_m": 14,
+      "depth_m": 12,
+      "angle_deg_ccw_from_east": -7.000000000000024,
+      "H_base_m": 372.36,
+      "H_min_m": 371.89,
+      "H_max_m": 372.6,
+      "terrain_diff_m": 0.71,
+      "footprint_m2": 168.0,
+      "zone": "U-Z02",
+      "type": "villa",
+      "floors": 2,
+      "height_to_roof_m": 7.6,
+      "dwellings": 1,
+      "facade": "dřevo, zelená střecha",
+      "foundation": "stupňovaný minerální sokl / lehká nosná konstrukce",
+      "H_roof_m": 379.96000000000004,
+      "original_id": "U-B10",
+      "district_code": "U",
+      "footprint_EN_m": [
+        [
+          -878.6790391219201,
+          38.8978084939881
+        ],
+        [
+          -864.7833929989417,
+          37.191637686316035
+        ],
+        [
+          -863.3209608780799,
+          49.1021915060119
+        ],
+        [
+          -877.2166070010583,
+          50.808362313683965
+        ],
+        [
+          -878.6790391219201,
+          38.8978084939881
+        ]
+      ],
+      "visual_asset_id": "U-B10",
+      "asset_state": "planned"
+    },
+    {
+      "id": "U-B11",
+      "district": "Úhorky",
+      "kind": "building",
+      "name": "Dům Louka A",
+      "status": "virtuální návrh",
+      "east_m": -970.0,
+      "north_m": -79.0,
+      "lon": 18.00860191617197,
+      "lat": 49.8920261549794,
+      "width_m": 22,
+      "depth_m": 13,
+      "angle_deg_ccw_from_east": -7.999999999999978,
+      "H_base_m": 378.04,
+      "H_min_m": 377.47,
+      "H_max_m": 378.65,
+      "terrain_diff_m": 1.19,
+      "footprint_m2": 286.0,
+      "zone": "U-Z02",
+      "type": "terrace",
+      "floors": 2,
+      "height_to_roof_m": 8.3,
+      "dwellings": 3,
+      "facade": "dřevo, minerální sokl",
+      "foundation": "stupňovaný minerální sokl / lehká nosná konstrukce",
+      "H_roof_m": 386.34000000000003,
+      "original_id": "U-B11",
+      "district_code": "U",
+      "footprint_EN_m": [
+        [
+          -981.7975739123976,
+          -83.90583833625948
+        ],
+        [
+          -960.0116764000832,
+          -86.96764655738093
+        ],
+        [
+          -958.2024260876024,
+          -74.09416166374052
+        ],
+        [
+          -979.9883235999168,
+          -71.03235344261907
+        ],
+        [
+          -981.7975739123976,
+          -83.90583833625948
+        ]
+      ],
+      "visual_asset_id": "U-B11",
+      "asset_state": "planned"
+    },
+    {
+      "id": "U-B12",
+      "district": "Úhorky",
+      "kind": "building",
+      "name": "Dům Louka B",
+      "status": "virtuální návrh",
+      "east_m": -860.0,
+      "north_m": -95.0,
+      "lon": 18.01013278699776,
+      "lat": 49.89188247309948,
+      "width_m": 22,
+      "depth_m": 13,
+      "angle_deg_ccw_from_east": -7.999999999999978,
+      "H_base_m": 371.61,
+      "H_min_m": 370.87,
+      "H_max_m": 372.37,
+      "terrain_diff_m": 1.5,
+      "footprint_m2": 286.0,
+      "zone": "U-Z02",
+      "type": "terrace",
+      "floors": 2,
+      "height_to_roof_m": 8.3,
+      "dwellings": 3,
+      "facade": "dřevo, minerální sokl",
+      "foundation": "stupňovaný minerální sokl / lehká nosná konstrukce",
+      "H_roof_m": 379.91,
+      "original_id": "U-B12",
+      "district_code": "U",
+      "footprint_EN_m": [
+        [
+          -871.7975739123976,
+          -99.90583833625948
+        ],
+        [
+          -850.0116764000832,
+          -102.96764655738093
+        ],
+        [
+          -848.2024260876024,
+          -90.09416166374052
+        ],
+        [
+          -869.9883235999168,
+          -87.03235344261907
+        ],
+        [
+          -871.7975739123976,
+          -99.90583833625948
+        ]
+      ],
+      "visual_asset_id": "U-B12",
+      "asset_state": "planned"
+    },
+    {
+      "id": "U-B13",
+      "district": "Úhorky",
+      "kind": "building",
+      "name": "Městská dílna a opravárna",
+      "status": "virtuální návrh",
+      "east_m": -1134.0,
+      "north_m": -174.0,
+      "lon": 18.006319858511517,
+      "lat": 49.89117175748104,
+      "width_m": 18,
+      "depth_m": 12,
+      "angle_deg_ccw_from_east": -11.999999999999835,
+      "H_base_m": 384.35,
+      "H_min_m": 384.06,
+      "H_max_m": 384.52,
+      "terrain_diff_m": 0.46,
+      "footprint_m2": 216.0,
+      "zone": "U-Z03",
+      "type": "workshop",
+      "floors": 1,
+      "height_to_roof_m": 5.9,
+      "dwellings": 0,
+      "facade": "dřevěný skelet, plech",
+      "foundation": "stupňovaný minerální sokl / lehká nosná konstrukce",
+      "H_roof_m": 390.25,
+      "original_id": "U-B13",
+      "district_code": "U",
+      "footprint_EN_m": [
+        [
+          -1144.050798551511,
+          -177.997680387043
+        ],
+        [
+          -1126.4441417383023,
+          -181.74009082176266
+        ],
+        [
+          -1123.949201448489,
+          -170.002319612957
+        ],
+        [
+          -1141.5558582616977,
+          -166.25990917823734
+        ],
+        [
+          -1144.050798551511,
+          -177.997680387043
+        ]
+      ],
+      "visual_asset_id": "U-B13",
+      "asset_state": "planned"
+    },
+    {
+      "id": "U-B14",
+      "district": "Úhorky",
+      "kind": "building",
+      "name": "Zahradní učebna a komunitní skleník",
+      "status": "virtuální návrh",
+      "east_m": -1050.0,
+      "north_m": -203.0,
+      "lon": 18.007488918051074,
+      "lat": 49.89091118254257,
+      "width_m": 16,
+      "depth_m": 10,
+      "angle_deg_ccw_from_east": -10.000000000000052,
+      "H_base_m": 382.51,
+      "H_min_m": 382.04,
+      "H_max_m": 382.88,
+      "terrain_diff_m": 0.84,
+      "footprint_m2": 160.0,
+      "zone": "U-Z03",
+      "type": "civic",
+      "floors": 1,
+      "height_to_roof_m": 5.5,
+      "dwellings": 0,
+      "facade": "dřevo, sklo",
+      "foundation": "stupňovaný minerální sokl / lehká nosná konstrukce",
+      "H_roof_m": 388.01,
+      "original_id": "U-B14",
+      "district_code": "U",
+      "footprint_EN_m": [
+        [
+          -1058.7467029124323,
+          -206.5348533437256
+        ],
+        [
+          -1042.989778864237,
+          -209.31322418639647
+        ],
+        [
+          -1041.2532970875677,
+          -199.4651466562744
+        ],
+        [
+          -1057.010221135763,
+          -196.68677581360353
+        ],
+        [
+          -1058.7467029124323,
+          -206.5348533437256
+        ]
+      ],
+      "visual_asset_id": "U-B14",
+      "asset_state": "planned"
+    },
+    {
+      "id": "C-B01",
+      "district": "Černý les",
+      "kind": "building",
+      "name": "Lesní badatelna – krajina a čas",
+      "status": "virtuální návrh",
+      "east_m": -880.0,
+      "north_m": -1037.0,
+      "lon": 18.009856596799423,
+      "lat": 49.88341326974243,
+      "width_m": 18,
+      "depth_m": 12,
+      "angle_deg_ccw_from_east": 7.999999999999495,
+      "H_base_m": 376.59,
+      "H_min_m": 375.48,
+      "H_max_m": 378.21,
+      "terrain_diff_m": 2.73,
+      "footprint_m2": 216.0,
+      "zone": "C-Z01",
+      "type": "civic",
+      "floors": 1,
+      "height_to_roof_m": 5.5,
+      "dwellings": 0,
+      "facade": "tmavé dřevo, kámen, sklo",
+      "foundation": "stupňovaný minerální sokl / lehká nosná konstrukce",
+      "H_roof_m": 382.09,
+      "original_id": "C-B01",
+      "district_code": "C",
+      "footprint_EN_m": [
+        [
+          -888.0773740129138,
+          -1044.1941663210898
+        ],
+        [
+          -870.2525487755655,
+          -1041.6890505038089
+        ],
+        [
+          -871.9226259870862,
+          -1029.8058336789102
+        ],
+        [
+          -889.7474512244345,
+          -1032.3109494961911
+        ],
+        [
+          -888.0773740129138,
+          -1044.1941663210898
+        ]
+      ],
+      "visual_asset_id": "C-B01",
+      "asset_state": "planned"
+    },
+    {
+      "id": "C-B02",
+      "district": "Černý les",
+      "kind": "building",
+      "name": "Lesní útulna a čítárna",
+      "status": "virtuální návrh",
+      "east_m": -908.0,
+      "north_m": -1090.0,
+      "lon": 18.009467123337824,
+      "lat": 49.88293672413673,
+      "width_m": 12,
+      "depth_m": 9,
+      "angle_deg_ccw_from_east": 9.99999999999989,
+      "H_base_m": 381.22,
+      "H_min_m": 380.99,
+      "H_max_m": 381.44,
+      "terrain_diff_m": 0.45,
+      "footprint_m2": 108.0,
+      "zone": "C-Z01",
+      "type": "pavilion",
+      "floors": 1,
+      "height_to_roof_m": 4.4,
+      "dwellings": 0,
+      "facade": "tmavé dřevo, kamenný sokl",
+      "foundation": "stupňovaný minerální sokl / lehká nosná konstrukce",
+      "H_roof_m": 385.62,
+      "original_id": "C-B02",
+      "district_code": "C",
+      "footprint_EN_m": [
+        [
+          -913.1274297185721,
+          -1095.4735239545566
+        ],
+        [
+          -901.3097366824256,
+          -1093.3897458225533
+        ],
+        [
+          -902.8725702814279,
+          -1084.5264760454434
+        ],
+        [
+          -914.6902633175744,
+          -1086.6102541774467
+        ],
+        [
+          -913.1274297185721,
+          -1095.4735239545566
+        ]
+      ],
+      "visual_asset_id": "C-B02",
+      "asset_state": "planned"
+    },
+    {
+      "id": "C-B03",
+      "district": "Černý les",
+      "kind": "building",
+      "name": "Přístřešek pro příběhy Zamčiska",
+      "status": "virtuální návrh",
+      "east_m": -820.0,
+      "north_m": -1042.0,
+      "lon": 18.01069145987217,
+      "lat": 49.88336840171697,
+      "width_m": 9,
+      "depth_m": 7,
+      "angle_deg_ccw_from_east": 9.99999999999989,
+      "H_base_m": 374.93,
+      "H_min_m": 374.55,
+      "H_max_m": 375.24,
+      "terrain_diff_m": 0.69,
+      "footprint_m2": 63.0,
+      "zone": "C-Z01",
+      "type": "pavilion",
+      "floors": 1,
+      "height_to_roof_m": 3.7,
+      "dwellings": 0,
+      "facade": "otevřená dřevěná konstrukce",
+      "foundation": "stupňovaný minerální sokl / lehká nosná konstrukce",
+      "H_roof_m": 378.63,
+      "original_id": "C-B03",
+      "district_code": "C",
+      "footprint_EN_m": [
+        [
+          -823.8238662667208,
+          -1046.2282439350438
+        ],
+        [
+          -814.9605964896108,
+          -1044.6654103360415
+        ],
+        [
+          -816.1761337332792,
+          -1037.7717560649562
+        ],
+        [
+          -825.0394035103892,
+          -1039.3345896639585
+        ],
+        [
+          -823.8238662667208,
+          -1046.2282439350438
+        ]
+      ],
+      "visual_asset_id": "C-B03",
+      "asset_state": "planned"
+    }
+  ]
+}
