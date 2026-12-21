@@ -1,6 +1,6 @@
 # Roadmap pilotního objektu
 
-## Etapa P0 – reprodukovatelný základ (implementace dokončena, vizuální WebGL kontrola otevřená)
+## Etapa P0 – reprodukovatelný základ (dokončeno)
 - [x] Zachován původní referenční import; `data/world/master` zůstává zdrojem společného plánu a inventáře.
 - [x] Založen kořenový Git repozitář, připnuta verze Vite/TypeScript/Three.js a vytvořen `package-lock.json`.
 - [x] Validován inventář 87 budov, 6 čtvrtí a 326 plánovaných bytů.
@@ -8,17 +8,17 @@
 - [x] Připravena modulární diagnostická aplikace a lokální výřez terénu s placeholderem V-B14.
 - [x] Ověřeny baseline data, šest testů, strict typecheck a produkční build; výsledky jsou v README.md.
 - [x] Produkční preview a oba runtime datové endpointy vrátily HTTP 200.
-- [ ] Vizuální kontrola v reálném WebGL prohlížeči; spravovaný browser host vrací `browser access host is unavailable`. Výkon/FPS nebyl měřen.
+- [x] Uživatel potvrdil spuštění serveru a provedení vizuální kontroly; její výsledek ani zařízení nebyly zaznamenány. Výkon/FPS nebyl měřen.
 - [x] Zapsána dokumentace a vytvořen commit etapy P0.
 
 ## Etapa P1 – Asset Lab
-- Samostatná webová prohlídka jedné budovy, s orbit kamerou, denním světlem,
-  volbou LOD, statistikami a obnovou scény.
-- GLB loader se společným API, placeholder při chybě; předběžně neřešit celé 3D město.
-- Test načtení schválně jednoduchého nesouměrného GLB, kontrola správné orientace.
-- Dokončit abortovatelné načítání modelu, chybovou náhradu placeholderem a vlastnictví sdílených zdrojů.
-- Měřit skutečné časy načtení, draw calls, trojúhelníky a FPS na uvedeném zařízení; neodvozovat výsledek z rozpočtových cílů.
-- Commit: feat: add architectural asset lab.
+- [x] Samostatná cesta `/?view=asset-lab` pro jednu budovu, s orbit kamerou, denním světlem, volbou LOD, statistikami a obnovou scény.
+- [x] Společný GLB loader načítá pouze vyžádaný model; chybějící nebo neúspěšný export ponechá hmotový placeholder.
+- [x] Nesouměrný testovací GLB ověřuje načtení, lokální pivot, obal a směry východ/jih.
+- [x] Po zrušení požadavku se načtený model zahodí; po opuštění stránky se zastaví renderer, ovladače kamery a pozorovatel rozměru.
+- [x] `npm run validate:baseline`, `npm run test` (10/10), `npm run typecheck` a produkční build prošly; HTTP smoke test produkčního preview vrátil 200 pro Asset Lab a potřebná data.
+- [ ] Vizuální WebGL kontrola Asset Labu a FPS na konkrétním GPU. Automatický browser host nebyl dostupný a dostupné Chrome okno bylo minimalizované.
+- [x] Zapsána dokumentace a vytvořen commit `feat: add architectural asset lab`.
 
 ## Etapa P2 – Architektonický model
 - Schválené pohledy a detailní model V-B14 (čtyři jednotky v rodinné terase).
@@ -42,4 +42,4 @@
 ## Definition of done pilotu
 Zkontrolovat měřítko, polohu, orientaci, off-line/nedostupný asset, všechny LOD přepínače,
 typecheck, produkční build, skutečnou prohlídku ve WebGL a měření na nejméně jednom běžném PC.
-V README zapsat výsledky a známá omezení.
+P1 ověřil testovací GLB automatizovaně a produkční HTTP endpointy; kvůli nedostupnému browser hostu není doložen výsledek nového Asset Lab ve WebGL ani měření na zařízení. Tyto dvě kontroly zůstávají otevřené. V README jsou omezení zaznamenána.

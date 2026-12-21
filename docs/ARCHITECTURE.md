@@ -12,7 +12,7 @@
 - app/src/geo: metrické umístění a převody souřadnic
 - app/src/terrain: dekodér DMR a dlaždice, stávající 200m dlaždice
 - app/src/world: katalog čtvrtí a objektů, vrstvy
-- app/src/assets: asynchronní GLTFLoader, LOD a sdílení materiálů
+- app/src/assets: asynchronní GLTFLoader, LOD a pozdější sdílení materiálů
 - app/src/streaming: fronta žádostí, prioritizace, zrušení nahrávání, cache a unload
 - app/src/navigation: dron/pěší chůze
 - app/src/debug: měření FPS, draw calls, trojúhelníků, objemu modelů, cache
@@ -47,7 +47,16 @@ VR později podle headsetu. V praxi ověřit na konkrétním GPU a mobilním za�
 - `app/src/features/diagnostic/` sestavuje scénu V-B14. Placeholder používá záznam `placement.json` a zůstává oddělený od katalogu ostatních budov.
 - `app/src/world/sectorLoader.ts` a `app/src/streaming/fetchJson.ts` poskytují abortovatelné načtení jednoho sektoru na vyžádání.
 - `app/src/assets/loadGlb.ts` načítá konkrétní GLB až po zavolání funkce. Samotné API nepřednačítá architektonickou knihovnu.
-- `tools/sync-p0-runtime.mjs` kopíruje jen placement a lokální terénní payload do ignorovaného `app/public/world/` při startu a buildu.
+- `tools/sync-p0-runtime.mjs` kopíruje placement, asset manifest a lokální terénní payload do ignorovaného `app/public/world/` při startu a buildu.
 - `tools/validate-baseline.mjs` kontroluje inventář, CRS, datum, V-B14 a výřez. Export celé knihovny ani produkční sektorový cache v P0 implementován není.
+
+## Asset Lab P1
+- `app/src/main.ts` volí `/?view=asset-lab`; obrazovku načte dynamickým importem. P0 diagnostika zůstává na `/`.
+- Asset Lab načte jen placement a manifest V-B14. Z manifestu vybere jeden LOD a požádá o jeho URL až po kliknutí; `GLTFLoader` se také importuje dynamicky.
+- `placeGlbScene()` vkládá každou LOD skupinu pod společný root z nezměněného placementu. Před nasazením kontroluje rozměry GLB vůči `placement.json` s tolerancí 0,02 m.
+- Nedostupný LOD i chyba požadavku ponechají massing placeholder. Po zrušení probíhajícího požadavku se případný později dokončený GLB uvolní; při opuštění stránky se zastaví renderer, ovladače a pozorovatel viewportu.
+- Zatím neexistuje cache sdílených textur, geometrií ani materiálů. `disposeOwnedObject()` uvolňuje zdroje, které patří jedné scéně/modelu; při budoucím sdílení musí být přidáno počítání referencí.
+- `app/tests/assets/asymmetric-reference.glb` je testovací fixture vytvářená `npm run prepare:test-asset`. Test ji parsuje skutečným GLTFLoaderem a ověřuje obal, pivot a orientaci; nejde o budoucí návrh budovy.
+- Statistiky rendereru zobrazené v UI jsou průběžné hodnoty konkrétního běhu. Bez vizuální kontroly v prohlížeči a uvedení zařízení nejsou reportovaným výkonovým výsledkem.
 
 P0 lokální výřez je uložen v `runtime-assets/terrain/v-b14-reference-grid.json`. Vznikl deterministickou extrakcí 64 × 64 vzorků z neměnného importu; jeho rozestup vzorků je 2 m. Extrakci lze znovu provést příkazem `node tools/extract-p0-terrain.mjs`, pouze pokud je lokální `legacy/kronika-2050/` k dispozici. Hodnoty mimo detailní pokrytí v původním rastru zahrnují doplnění popsané ve validačních datech.

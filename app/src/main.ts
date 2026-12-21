@@ -92,4 +92,16 @@ async function start(): Promise<void> {
   }
 }
 
-void start();
+if (new URLSearchParams(window.location.search).get('view') === 'asset-lab') {
+  const shell = document.querySelector<HTMLElement>('.app-shell');
+  if (!shell) throw new Error('The application shell is missing.');
+  void import('./features/asset-lab/main.ts')
+    .then(({ mountAssetLab }) => mountAssetLab(shell))
+    .catch((error: unknown) => {
+      const message = error instanceof Error ? error.message : String(error);
+      status.textContent = `Asset Lab se nepodařilo otevřít: ${message}`;
+      status.dataset.state = 'error';
+    });
+} else {
+  void start();
+}

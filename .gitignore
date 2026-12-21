@@ -21,6 +21,7 @@ coverage/
 *.glb
 *.ktx2
 *.zip
+!/app/tests/assets/asymmetric-reference.glb
 # Runtime packages produced by tools, not original artwork.
 /runtime-assets/*
 !/runtime-assets/README.md

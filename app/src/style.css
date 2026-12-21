@@ -26,6 +26,9 @@ button { font: inherit; }
 .brand-mark { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 8px; background: #d8e6df; color: #365b4e; }
 .brand-mark svg { width: 18px; height: 18px; }
 .topbar-meta { color: var(--muted); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+.topbar-links { display: flex; align-items: center; gap: 20px; }
+.asset-lab-link { color: #426458; font-size: 12px; font-weight: 700; text-decoration: none; }
+.asset-lab-link:hover { color: #253f35; text-decoration: underline; text-underline-offset: 3px; }
 
 .workspace { display: grid; grid-template-columns: minmax(270px, 330px) minmax(0, 1fr); gap: 18px; padding: 20px; min-height: 0; flex: 1; }
 .inspector { display: flex; flex-direction: column; min-height: 0; padding: 23px 22px 18px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; }
@@ -72,6 +75,8 @@ h1 { margin: 0; font-size: 23px; line-height: 1.17; letter-spacing: -.045em; }
 @media (max-width: 600px) {
   .topbar { height: 58px; flex-basis: 58px; padding: 0 18px; }
   .topbar-meta { font-size: 9px; }
+  .topbar-links { gap: 10px; }
+  .asset-lab-link { font-size: 10px; }
   .workspace { gap: 12px; padding: 12px; }
   .inspector { display: block; padding: 18px; }
   .inspector .data-section { display: inline-block; vertical-align: top; width: 100%; }
