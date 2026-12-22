@@ -55,4 +55,10 @@ Sektorový JSON i GLB se načítají přes rozhraní připravená na `AbortSigna
 - Testovací `app/tests/assets/asymmetric-reference.glb` generuje `npm run prepare:test-asset`. Má lokální počátek uprostřed půdorysu na základně, obal 22 × 16 × 7,8 m, oranžovou značku jihu na +Z a modrou značku východu na +X. Je to výhradně kontrolní geometrie, ne architektonický model.
 - Loader zachovává pivot, rotaci a světovou polohu v `placement.json`; před výměnou placeholderu ověřuje rozměry každé GLB osy s tolerancí 0,02 m. Chybějící export nebo chyba načítání ponechá placeholder.
 - Test fixture se načítá v testu přes skutečný Three.js `GLTFLoader`, který je v běžném klientovi odložen až do požadavku na GLB.
-- Kontrolní render LOD 0 z jižní a severní strany byl vytvořen z hotového exportu. Vizuální WebGL kontrola a FPS na konkrétním zařízení zůstávají otevřené.
+- Kontrolní render LOD 0 z jižní a severní strany byl vytvořen z hotového exportu. WebGL kontrola v Chrome navázala v P2.
+
+## Exteriér P2
+
+- Zdroj textur `surface_maps.py` vytváří dlaždice dřeva, omítky a soklu. LOD 0 má barevnou mapu, normály a drsnost dřeva. Omítka a sokl mají barvu i normály. LOD 1 používá zmenšené dřevo s normálami, LOD 2 barevnou mapu dřeva a LOD 3 konstantní materiály.
+- GLB používá JPEG v sRGB pro barvy a bezeztrátové PNG pro lineární mapy. Kanály G a B mapy dřeva nesou drsnost a metalicitu. Samostatný dekodér geometrie zatím není potřeba, výchozí LOD 1 má 212 696 B a detail LOD 0 se vyžádá po kliknutí.
+- Exteriér `0.3-exterior` a jeho čtyři GLB ověřuje Node s Three.js i skutečné WebGL v Chrome. Metriky a příkazy jsou v README.

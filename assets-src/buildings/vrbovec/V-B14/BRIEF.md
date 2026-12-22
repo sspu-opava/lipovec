@@ -19,4 +19,10 @@ Výtvarným podkladem je uživatelem dodaná fotografie `rodinny-dum.jpg`. Ze sn
 
 V programu Blender 5.0.1 vytvoří `build_model.py` editovatelný `V-B14.blend`, originální procedurální texturu a samostatné GLB. Fotografie slouží jako obrazová reference, její soubor ani pixely nejsou součástí výstupů. Povolení k dalšímu šíření fotografie a samostatná licence studie nejsou doložené.
 
-Všechny exporty studie mají pivot uprostřed půdorysu na úrovni 365,06 m Bpv a stejný lokální obal 22 × 16 × 7,8 m. Prosklení používá neprůhledné materiály s barevnou simulací odlesku a světla. Studie čeká na schválení kompozice před detailem P2. Napojení na skutečný terén a stupňovaný sokl patří do integrace P3.
+Všechny exporty studie mají pivot uprostřed půdorysu na úrovni 365,06 m Bpv a stejný lokální obal 22 × 16 × 7,8 m. Prosklení používá neprůhledné materiály s barevnou simulací odlesku a světla.
+
+## Exteriér 0.3, P2
+
+Kompozice P1 je základem podrobného exteriéru. Na severní střešní rovině přibyla čtyři střešní okna, po jednom na modul. Vstupy mají přístřešky, zapuštěná okna, parapety a madla. Na jižní straně jsou dopracované rámy, prahy, palubky teras a odvodnění. Fasádu tvoří vlastní procedurální PBR textury. Neprůhledné prosklení simuluje odlesky a osvětlení při prohlídce exteriéru.
+
+Soubor [V-B14-obal.svg](V-B14-obal.svg) zachycuje rozměrový obal, čtyři moduly a řez mimo vikýř. Prostor za fasádou je zatím bez dispozice. Další úpravy soklu se řídí georeferencovaným terénem v P3.

@@ -1,9 +1,9 @@
 {
   "id": "V-B14",
-  "revision": "0.2-study",
-  "state": "study",
+  "revision": "0.3-exterior",
+  "state": "exterior-review",
   "type": "architecture",
-  "license": "Autorská studie projektu Lipovec. Licence pro další šíření zatím neurčena.",
+  "license": "Autorský model projektu Lipovec. Licence pro další šíření zatím neurčena.",
   "source": "build_model.py",
   "lods": {
     "0": "V-B14-lod0.glb",

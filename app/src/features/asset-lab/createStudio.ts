@@ -15,6 +15,7 @@ const views = {
   entrance: [0.55, 0.23, -1],
   gable: [-1, 0.10, 0.12],
   roof: [-0.59, 0.91, 1],
+  detail: [-0.29, 0.21, 1],
 } as const;
 export type StudioView = keyof typeof views;
 
@@ -84,21 +85,28 @@ export function createStudio(host: HTMLElement, placement: BuildingPlacement) {
     const right = up.clone().cross(direction).normalize();
     const vertical = direction.clone().cross(right);
     const tangent = Math.tan(camera.fov * Math.PI / 360);
-    let distance = 0;
-    for (const x of [-placement.width_m / 2, placement.width_m / 2]) {
-      for (const z of [-placement.depth_m / 2, placement.depth_m / 2]) {
-        for (const y of [0, placement.height_to_roof_m]) {
-          const point = new Vector3(x, y, z).applyAxisAngle(up, angle).add(origin).sub(center);
-          const xDistance = Math.abs(point.dot(right)) / (tangent * camera.aspect * 0.83);
-          const yDistance = Math.abs(point.dot(vertical)) / (tangent * 0.74);
-          distance = Math.max(distance, point.dot(direction) + Math.max(xDistance, yDistance));
+    const aim = view === 'detail'
+      ? new Vector3(-placement.width_m * 0.36, 2.45, placement.depth_m * 0.46)
+        .applyAxisAngle(up, angle).add(origin)
+      : center;
+    let distance = Math.max(8.7, 7.2 / camera.aspect);
+    if (view !== 'detail') {
+      distance = 0;
+      for (const x of [-placement.width_m / 2, placement.width_m / 2]) {
+        for (const z of [-placement.depth_m / 2, placement.depth_m / 2]) {
+          for (const y of [0, placement.height_to_roof_m]) {
+            const point = new Vector3(x, y, z).applyAxisAngle(up, angle).add(origin).sub(aim);
+            const xDistance = Math.abs(point.dot(right)) / (tangent * camera.aspect * 0.83);
+            const yDistance = Math.abs(point.dot(vertical)) / (tangent * 0.74);
+            distance = Math.max(distance, point.dot(direction) + Math.max(xDistance, yDistance));
+          }
         }
       }
     }
     controls.enableDamping = false;
     controls.update();
-    camera.position.copy(center).addScaledVector(direction, distance);
-    controls.target.copy(center);
+    camera.position.copy(aim).addScaledVector(direction, distance);
+    controls.target.copy(aim);
     controls.update();
     controls.enableDamping = true;
     currentView = view;

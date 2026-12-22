@@ -17,16 +17,17 @@
 - [x] Nesouměrný testovací GLB ověřuje načtení, lokální pivot, obal a směry východ/jih.
 - [x] Po zrušení požadavku se načtený model zahodí; po opuštění stránky se zastaví renderer, ovladače kamery a pozorovatel rozměru.
 - [x] `npm run validate:baseline`, `npm run test` (10/10), `npm run typecheck` a produkční build prošly; HTTP smoke test produkčního preview vrátil 200 pro Asset Lab a potřebná data.
-- [ ] Vizuální WebGL kontrola Asset Labu a FPS na konkrétním GPU. Nástroj Computer Use nedokázal ověřit URL v Chrome.
+- [x] Vizuální WebGL kontrola Asset Labu a vzorek FPS na konkrétním GPU ověřeny v P2.
 - [x] Zapsána dokumentace a vytvořen commit `feat: add architectural asset lab`.
 - [x] Revize P1 doplnila exteriérovou studii V-B14 podle dodané foto reference, editovatelný zdroj, čtyři exporty, výchozí LOD 1 a čtyři pohledy.
 - [x] Po revizi prošlo 13 testů, typecheck, produkční build i kontrola HTTP. Obě fasády byly zkontrolovány renderem exportovaného LOD 0 v Blenderu.
 
 ## Etapa P2 – Architektonický model
-- Schválení exteriérové studie V-B14 z revize P1 a dopracování podrobné architektury čtyř jednotek.
-- Dopracování PBR materiálů a odpovídající revize čtyř pilotních LOD.
-- Export GLB, měření, zlepšení detailů a komprese. Interiéry až po schválení exteriéru.
-- Commit: feat: integrate V-B14 architectural asset.
+- [x] Zpracován detail exteriéru čtyř jednotek z kompozice P1. Připraveny čtyři kontrolní pohledy, detail a výkres obalu s řezem.
+- [x] Doplněny PBR mapy a čtyři samostatné GLB se stejným pivotem a obalem. Textury a geometrie mají odlišný rozpočet podle LOD.
+- [x] Asset Lab nabízí pohled na detail a vyžádá jeho export po kliknutí. Ověřen produkční build, WebGL v Chrome na GeForce GT 640, všechny LOD a návrat po simulované chybě modelu.
+- Interiéry jsou samostatná navazující práce po schválení exteriéru.
+- Commit `feat: integrate V-B14 architectural asset`.
 
 ## Etapa P3 – Integrace do Vrbovce
 - Georeferencovaný výsek terénu, vložit V-B14 na jeho přesné původní místo.
@@ -44,4 +45,4 @@
 ## Definition of done pilotu
 Zkontrolovat měřítko, polohu, orientaci, off-line/nedostupný asset, všechny LOD přepínače,
 typecheck, produkční build, skutečnou prohlídku ve WebGL a měření na nejméně jednom běžném PC.
-Revize P1 ověřila lokální obal a umístění všech čtyř exportů. Kontrola ovládacích prvků prohlížeče v reálném WebGL a měření na zařízení zůstávají otevřené. V README jsou zaznamenány výsledky renderu i příčina přerušení kontroly Chrome.
+Revize P2 ověřila obal, PBR mapy, umístění a načítání všech čtyř exportů v Chrome s WebGL2. Naměřené hodnoty Asset Labu jsou v README. P3 ověří osazení v georeferencovaném terénním výseku.

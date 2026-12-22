@@ -16,7 +16,7 @@ test('unavailable LODs resolve to placeholders without requests', () => {
   for (const level of [0, 1, 2, 3]) assert.equal(resolveLodUrl(planned, level), null);
 });
 
-test('all four study LODs resolve to their own runtime URLs', () => {
+test('all four exterior LODs resolve to their own runtime URLs', () => {
   for (const level of [0, 1, 2, 3]) {
     assert.equal(resolveLodUrl(manifest, level), `/world/assets/vrbovec/V-B14/V-B14-lod${level}.glb`);
   }
@@ -62,15 +62,20 @@ test('model fetch reports an HTML fallback and respects cancellation', async () 
   await assert.rejects(loadGlb(url, AbortSignal.abort()), { name: 'AbortError' });
 });
 
-test('the exported study has consistent placement and strictly cheaper LODs', async (context) => {
-  // Node has no image decoder. Check the embedded JPEG signature and let Three.js parse
+test('the exported exterior has consistent placement, PBR maps and strictly cheaper LODs', async (context) => {
+  // Node has no image decoder. Check the embedded image signatures and let Three.js parse
   // the actual GLB structure, geometry, scene transforms and texture bindings.
   globalThis.self = globalThis;
-  let decodedTextures = 0;
+  const imageTypes = { 'image/jpeg': 0, 'image/png': 0 };
   globalThis.createImageBitmap = async (blob) => {
     const bytes = new Uint8Array(await blob.arrayBuffer());
-    assert.deepEqual([...bytes.slice(0, 3)], [0xff, 0xd8, 0xff]);
-    decodedTextures++;
+    if (blob.type === 'image/jpeg') {
+      assert.deepEqual([...bytes.slice(0, 3)], [0xff, 0xd8, 0xff]);
+    } else {
+      assert.equal(blob.type, 'image/png');
+      assert.deepEqual([...bytes.slice(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10]);
+    }
+    imageTypes[blob.type]++;
     return { width: 512, height: 512 };
   };
   context.after(() => {
@@ -89,17 +94,28 @@ test('the exported study has consistent placement and strictly cheaper LODs', as
     assert.equal(root.rotation.y, placementAngleToThreeY(placement));
     let triangles = 0;
     let meshes = 0;
+    const materials = new Map();
     scene.traverse((object) => {
       if (!object.isMesh) return;
       triangles += (object.geometry.index?.count ?? object.geometry.attributes.position.count) / 3;
       meshes++;
+      materials.set(object.material.name, object.material);
     });
     assert.ok(triangles > 0 && triangles < previousTriangles);
     assert.ok(file.byteLength < previousBytes);
     if (level === 3) assert.ok(triangles <= 500);
+    if (level === 0) {
+      const timber = materials.get('wood-larch-natural-01');
+      assert.ok(timber?.map && timber.normalMap && timber.roughnessMap && timber.metalnessMap);
+      assert.equal(timber.map.colorSpace, 'srgb');
+      assert.equal(timber.normalMap.colorSpace, '');
+      assert.equal(timber.roughnessMap.colorSpace, '');
+      assert.ok(materials.get('plaster-mineral-warm-01-detail')?.normalMap);
+      assert.ok(materials.get('stone-grey-01-detail')?.normalMap);
+    }
     context.diagnostic(`LOD ${level}: ${triangles} triangles, ${meshes} mesh primitives, ${file.byteLength} bytes`);
     previousTriangles = triangles;
     previousBytes = file.byteLength;
   }
-  assert.equal(decodedTextures, 3);
+  assert.deepEqual(imageTypes, { 'image/jpeg': 5, 'image/png': 5 });
 });

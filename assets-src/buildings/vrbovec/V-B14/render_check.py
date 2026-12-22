@@ -1,4 +1,5 @@
 from pathlib import Path
+import sys
 import bpy
 from mathutils import Vector
 
@@ -7,10 +8,10 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.gltf(filepath=str(root / 'V-B14-lod0.glb'))
 scene = bpy.context.scene
 scene.render.engine = 'CYCLES'
-scene.cycles.samples = 12
+scene.cycles.samples = 20
 scene.cycles.use_denoising = True
-scene.render.resolution_x = 1100
-scene.render.resolution_y = 660
+scene.render.resolution_x = 1240
+scene.render.resolution_y = 740
 scene.render.resolution_percentage = 100
 scene.render.image_settings.file_format = 'PNG'
 scene.world = bpy.data.worlds.new('Overcast')
@@ -36,8 +37,21 @@ bpy.ops.object.camera_add()
 camera = bpy.context.object
 scene.camera = camera
 camera.data.lens = 45
-for view, coords in [('jih', (-22, -39, 10.4)), ('sever', (22, 38, 13))]:
+views = [
+    ("jih", (-22, -39, 10.4), (0, 0, 3.5), 45),
+    ("sever", (22, 38, 13), (0, 0, 3.5), 45),
+    ("stit", (-30, -0.5, 6.7), (0, 0, 3.8), 45),
+    ("nadhled", (-23, 31, 33), (0, 0, 3.0), 39),
+    ("detail", (-9.8, -14.4, 4.1), (-7.35, -7.2, 2.85), 44),
+]
+selected = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+if selected and set(selected) - {view[0] for view in views}:
+    raise ValueError(f"Unknown view: {selected}")
+for view, coords, target, lens in views:
+    if selected and view not in selected:
+        continue
     camera.location = coords
-    camera.rotation_euler = (Vector((0, 0, 3.5)) - camera.location).to_track_quat('-Z', 'Y').to_euler()
+    camera.data.lens = lens
+    camera.rotation_euler = (Vector(target) - camera.location).to_track_quat('-Z', 'Y').to_euler()
     scene.render.filepath = str(root / f'V-B14-kontrola-{view}.png')
     bpy.ops.render.render(write_still=True)

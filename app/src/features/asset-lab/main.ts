@@ -1,5 +1,5 @@
 import './asset-lab.css';
-import type { Group } from 'three';
+import { Mesh, MeshStandardMaterial, type Group } from 'three';
 import type { BuildingAssetManifest, LodLevel } from '../../assets/assetManifest.ts';
 import { resolveLodUrl } from '../../assets/assetManifest.ts';
 import { createVb14Massing } from '../../assets/createVb14Massing.ts';
@@ -34,12 +34,12 @@ export async function mountAssetLab(shell: HTMLElement): Promise<void> {
       <section class="lab-viewport" aria-label="Prohlídka architektonické studie">
         <div id="lab-canvas"></div>
         <div class="lab-viewport-title" id="viewport-model">V-B14</div>
-        <div class="lab-status" id="lab-status" role="status">Načítám architektonickou studii…</div>
+        <div class="lab-status" id="lab-status" role="status">Načítám architektonický model…</div>
       </section>
       <aside class="lab-panel" aria-labelledby="lab-title">
         <div class="lab-heading">
           <p class="lab-eyebrow">Vrbovec / V-B14</p>
-          <h1 id="lab-title">Rodinná terasa D</h1>
+          <h1 id="lab-title">Rodinná terasa&nbsp;D</h1>
           <p>Čtyři byty pod jednou střechou</p>
         </div>
         <section class="lab-section" aria-labelledby="views-heading">
@@ -49,6 +49,7 @@ export async function mountAssetLab(shell: HTMLElement): Promise<void> {
             <button type="button" class="lab-button" data-view="entrance">Severní vstupy</button>
             <button type="button" class="lab-button" data-view="gable">Západní štít</button>
             <button type="button" class="lab-button" data-view="roof">Nadhled</button>
+            <button type="button" class="lab-button lab-button-detail" data-view="detail">Detail terasy · LOD 0</button>
           </div>
           <p class="lab-help">Tažením otáčíte model, kolečkem měníte přiblížení.</p>
         </section>
@@ -73,7 +74,7 @@ export async function mountAssetLab(shell: HTMLElement): Promise<void> {
           <button type="button" class="lab-button lab-test" id="load-test-glb">Spustit test orientace</button>
           <p class="lab-help">V testu označuje oranžová jih a modrá východ.</p>
         </details>
-        <p class="lab-note" id="asset-revision">Architektonická studie</p>
+        <p class="lab-note" id="asset-revision">Architektonický model</p>
       </aside>
     </main>
   `;
@@ -112,7 +113,7 @@ export async function mountAssetLab(shell: HTMLElement): Promise<void> {
     const placementEnvelope = envelopeText(placement.width_m, placement.depth_m, placement.height_to_roof_m);
     statBounds.textContent = placementEnvelope;
     element(shell, '#stat-elevation').textContent = `${number.format(placement.H_base_m)} m Bpv`;
-    element(shell, '#asset-revision').textContent = `Architektonická studie · revize ${manifest.revision}`;
+    element(shell, '#asset-revision').textContent = `Architektonický model · revize ${manifest.revision}`;
 
     let activeRoot: Group | undefined;
     let activeLod: LodLevel | undefined;
@@ -155,10 +156,17 @@ export async function mountAssetLab(shell: HTMLElement): Promise<void> {
         candidate = gltf.scene;
         if (request.signal.aborted) return;
         const bounds = validateGlbEnvelope(candidate, placement);
+        const anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
         candidate.traverse((object) => {
-          if ('isMesh' in object) {
-            object.castShadow = true;
-            object.receiveShadow = true;
+          if (!(object instanceof Mesh)) return;
+          object.castShadow = true;
+          object.receiveShadow = true;
+          const materials = Array.isArray(object.material) ? object.material : [object.material];
+          for (const material of materials) {
+            if (!(material instanceof MeshStandardMaterial)) continue;
+            for (const texture of [material.map, material.normalMap, material.roughnessMap]) {
+              if (texture) texture.anisotropy = anisotropy;
+            }
           }
         });
         const placed = placeGlbScene(candidate, placement);
@@ -197,7 +205,11 @@ export async function mountAssetLab(shell: HTMLElement): Promise<void> {
     manifestState.textContent = initialLod === undefined ? 'Žádný export není k dispozici.' : 'LOD 0 ukazuje nejvíc detailů.';
 
     viewButtons.forEach((button) => {
-      button.addEventListener('click', () => studio.fitView(button.dataset.view as StudioView));
+      button.addEventListener('click', () => {
+        const view = button.dataset.view as StudioView;
+        studio.fitView(view);
+        if (view === 'detail') selectLod(0);
+      });
     });
     guides.addEventListener('change', () => studio.showGuides(guides.checked));
     testButton.addEventListener('click', () => {

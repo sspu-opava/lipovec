@@ -60,4 +60,9 @@ VR později podle headsetu. V praxi ověřit na konkrétním GPU a mobilním za�
 - `app/tests/assets/asymmetric-reference.glb` je testovací fixture vytvářená `npm run prepare:test-asset`. Test ji parsuje skutečným GLTFLoaderem a ověřuje obal, pivot a orientaci; nejde o budoucí návrh budovy.
 - Statistiky rendereru zobrazené v UI jsou průběžné hodnoty konkrétního běhu. Bez vizuální kontroly v prohlížeči a uvedení zařízení nejsou reportovaným výkonovým výsledkem.
 
+## Exteriér P2
+- Manifest stále odkazuje na čtyři samostatné GLB. Akce **Detail terasy** zavolá existující výběr LOD 0 a nastaví kameru na první jižní modul. Ostatní pohledy mění jen kameru.
+- PBR mapy jsou součástí GLB. Pro šikmé pohledy používá Asset Lab anizotropní filtr stejného modelu až do hodnoty 8 podle možností zařízení.
+- Samostatný test `app/tests/asset-lab-browser.mjs` ověřuje produkční HTML a renderer v dočasném profilu Chrome. Vlastní server na loopbacku během testu poskytuje soubory z `app/dist`.
+
 P0 lokální výřez je uložen v `runtime-assets/terrain/v-b14-reference-grid.json`. Vznikl deterministickou extrakcí 64 × 64 vzorků z neměnného importu; jeho rozestup vzorků je 2 m. Extrakci lze znovu provést příkazem `node tools/extract-p0-terrain.mjs`, pouze pokud je lokální `legacy/kronika-2050/` k dispozici. Hodnoty mimo detailní pokrytí v původním rastru zahrnují doplnění popsané ve validačních datech.

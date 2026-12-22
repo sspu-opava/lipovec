@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="535" viewBox="0 0 1180 535" role="img" aria-labelledby="title description">
+  <title id="title">V-B14 · půdorys obalu a příčný řez</title>
+  <desc id="description">Orientační výkres exteriéru Rodinné terasy D. Čtyři moduly po 5,5 metru. Obal 22 krát 16 metrů s výškou 7,8 metru. Sever vlevo v příčném řezu.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0L6 3L0 6Z" fill="#43594d"/>
+    </marker>
+    <style>
+      text { font-family: system-ui, sans-serif; fill: #283b31; }
+      .label { font-size: 15px; font-weight: 650; }
+      .small { font-size: 12px; }
+      .outline { stroke: #2a4035; stroke-width: 2; }
+      .dim { stroke: #43594d; stroke-width: 1; marker-start: url(#arrow); marker-end: url(#arrow); }
+      .guide { stroke: #839286; stroke-width: 1; stroke-dasharray: 4 4; }
+    </style>
+  </defs>
+  <rect width="1180" height="535" fill="#f3f1e9"/>
+  <text x="34" y="51" font-size="29" font-weight="650">Rodinná terasa D</text>
+  <text x="36" y="76" font-size="14">Vrbovec / V-B14 · exteriér 0.3 · lokální rozměry v metrech</text>
+  <path d="M36 97H1144" stroke="#a8afa5"/>
+
+  <g transform="translate(36 131)">
+    <text class="label" x="0" y="0">Půdorys obalu</text>
+    <text class="small" x="93" y="61">SEVER · VSTUPY</text>
+    <path d="M407 64V41" class="dim" marker-start="none"/>
+    <text class="small" x="402" y="35" font-weight="700">N</text>
+    <path class="guide" d="M84 67V90M436 67V90"/>
+    <path class="dim" d="M84 72H436"/>
+    <rect x="233" y="62" width="54" height="18" fill="#f3f1e9"/>
+    <text class="small" x="260" y="75" text-anchor="middle">22,00</text>
+    <rect x="84" y="90" width="352" height="256" fill="#dbe3da" class="outline"/>
+    <path d="M172 90V346M260 90V346M348 90V346" class="guide"/>
+    <path d="M84 218H436" class="guide"/>
+    <text class="small" x="92" y="211">hřeben</text>
+    <path d="M112 90h21m67 0h21m67 0h21m67 0h21" stroke="#546d61" stroke-width="5"/>
+    <path d="M100 346h50m38 0h50m38 0h50m38 0h50" stroke="#9c6c47" stroke-width="5"/>
+    <text class="label" x="128" y="199" text-anchor="middle">A</text>
+    <text class="label" x="216" y="199" text-anchor="middle">B</text>
+    <text class="label" x="304" y="199" text-anchor="middle">C</text>
+    <text class="label" x="392" y="199" text-anchor="middle">D</text>
+    <text class="small" x="128" y="280" text-anchor="middle">5,50</text>
+    <text class="small" x="216" y="280" text-anchor="middle">5,50</text>
+    <text class="small" x="304" y="280" text-anchor="middle">5,50</text>
+    <text class="small" x="392" y="280" text-anchor="middle">5,50</text>
+    <path class="guide" d="M436 90h30M436 346h30"/>
+    <path class="dim" d="M461 90V346"/>
+    <rect x="444" y="204" width="36" height="28" fill="#f3f1e9"/>
+    <text class="small" x="461" y="222" text-anchor="middle">16,00</text>
+    <text class="small" x="92" y="369">JIH · TERASY</text>
+  </g>
+
+  <g transform="translate(614 131)">
+    <text class="label" x="0" y="0">Příčný řez obalem · mimo vikýř</text>
+    <text class="small" x="0" y="28">Niveleta od základny 365,06 m Bpv</text>
+    <path d="M40 305H448" class="guide"/>
+    <path d="M70 305V222.88L250 129.5L430 222.88V305Z" fill="#dbe3da" class="outline"/>
+    <path d="M70 222.88L250 129.5L430 222.88" stroke="#34494a" stroke-width="6" stroke-linejoin="round" fill="none"/>
+    <path d="M70 305H430" stroke="#7b6e5d" stroke-width="5"/>
+    <path d="M70 319V343M430 319V343M250 129.5H470M430 222.88H470M430 305H470" class="guide"/>
+    <path class="dim" d="M70 337H430M470 129.5V305"/>
+    <rect x="223" y="328" width="54" height="18" fill="#f3f1e9"/>
+    <text class="small" x="250" y="341" text-anchor="middle">16,00</text>
+    <rect x="451" y="203" width="37" height="27" fill="#f3f1e9"/>
+    <text class="small" x="470" y="221" text-anchor="middle">7,80</text>
+    <text class="small" x="248" y="112" text-anchor="middle">hřeben · 372,86 m Bpv</text>
+    <text class="small" x="250" y="209" text-anchor="middle">okap +3,65</text>
+    <text class="small" x="70" y="368">SEVER</text>
+    <text class="small" x="430" y="368" text-anchor="end">JIH</text>
+    <text class="small" x="250" y="368" text-anchor="middle">Základna ±0,00</text>
+  </g>
+</svg>
